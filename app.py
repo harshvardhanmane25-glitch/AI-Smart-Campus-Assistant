@@ -3,6 +3,10 @@ from flask import Flask, render_template, request, jsonify, redirect, session
 import json
 import requests
 import sqlite3
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "campus.db"
 import os
 from dotenv import load_dotenv
 from datetime import datetime, timedelta
@@ -18,7 +22,7 @@ def save_campus_data():
     with open("data/campus_data.json", "w", encoding="utf-8") as file:
         json.dump(campus_data, file, indent=4, ensure_ascii=False)
 def init_db():
-    conn = sqlite3.connect("campus.db")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS students (
@@ -306,7 +310,7 @@ def register():
         email = request.form["email"]
         password = request.form["password"]
         hashed_password = generate_password_hash(password)
-        conn = sqlite3.connect("campus.db")
+        conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         try:
             cursor.execute(
