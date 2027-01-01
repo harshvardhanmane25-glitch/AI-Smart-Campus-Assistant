@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Timetable | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #172033;
+
+            background:
+                radial-gradient(circle at top right, rgba(124, 58, 237, 0.12), transparent 30%),
+                radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.10), transparent 30%),
+                #f5f7fb;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 260px;
+            height: 100vh;
+
+            padding: 28px 18px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #0b1120,
+                    #111827,
+                    #0f172a
+                );
+
+            box-shadow:
+                10px 0 35px
+                rgba(15, 23, 42, 0.10);
+
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 8px 28px;
+
+            margin-bottom: 24px;
+
+            border-bottom:
+                1px solid
+                rgba(255, 255, 255, 0.08);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            font-size: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(79, 70, 229, 0.35);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            display: block;
+
+            margin-top: 4px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+        }
+
+        .menu-label {
+            margin: 0 12px 10px;
+
+            color: #64748b;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 14px;
+            margin-bottom: 6px;
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.07);
+            color: white;
+
+            transform: translateX(4px);
+        }
+
+        .sidebar .active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 24px
+                rgba(79, 70, 229, 0.25);
+        }
+
+        .sidebar .logout-link {
+            margin-top: 18px;
+
+            color: #fecaca;
+
+            background:
+                rgba(220, 38, 38, 0.10);
+        }
+
+        .sidebar .logout-link:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 35px 38px;
+
+            margin-bottom: 24px;
+
+            border-radius: 26px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    125deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(79, 70, 229, 0.20);
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 260px;
+            height: 260px;
+
+            right: -70px;
+            top: -130px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            right: 170px;
+            bottom: -100px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.07);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 7px 13px;
+
+            margin-bottom: 13px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.14);
+
+            font-size: 11px;
+            font-weight: bold;
+
+            letter-spacing: 0.7px;
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            max-width: 700px;
+
+            color: #ddd6fe;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* ================= OVERVIEW ================= */
+
+        .overview-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+
+            padding: 20px 23px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.95);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+        }
+
+        .overview-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .overview-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 21px;
+        }
+
+        .overview-text h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .overview-text p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .overview-badge {
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+
+        /* ================= DAYS ================= */
+
+        .timetable-container {
+            display: grid;
+            gap: 20px;
+        }
+
+        .day-card {
+            overflow: hidden;
+
+            border-radius: 21px;
+
+            background:
+                rgba(255,255,255,0.96);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 10px 32px
+                rgba(15,23,42,0.06);
+
+            transition: 0.25s;
+        }
+
+        .day-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 16px 38px
+                rgba(15,23,42,0.10);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 18px 22px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f8fafc,
+                    #f5f3ff
+                );
+
+            border-bottom:
+                1px solid #e8eaf2;
+        }
+
+        .day-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .day-icon {
+            width: 36px;
+            height: 36px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            color: white;
+        }
+
+        .class-count {
+            padding: 7px 12px;
+
+            border-radius: 30px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+
+        /* ================= CLASS ROW ================= */
+
+        .class-list {
+            padding: 8px 18px 16px;
+        }
+
+        .class-row {
+            display: grid;
+
+            grid-template-columns:
+                155px minmax(200px, 1fr) 180px;
+
+            align-items: center;
+
+            gap: 20px;
+
+            padding: 15px 10px;
+
+            border-bottom:
+                1px solid #eef2f7;
+
+            transition: 0.2s;
+        }
+
+        .class-row:last-child {
+            border-bottom: none;
+        }
+
+        .class-row:hover {
+            background: #fafaff;
+
+            border-radius: 12px;
+        }
+
+
+        /* ================= TIME ================= */
+
+        .time-box {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .time-icon {
+            width: 34px;
+            height: 34px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #fff7ed;
+        }
+
+        .time-badge {
+            display: inline-block;
+
+            padding: 7px 11px;
+
+            border-radius: 9px;
+
+            background: #f1f5f9;
+
+            color: #334155;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+
+        /* ================= SUBJECT ================= */
+
+        .subject-box {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .subject-dot {
+            width: 10px;
+            height: 10px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #8b5cf6
+                );
+
+            box-shadow:
+                0 0 0 5px #eef2ff;
+        }
+
+        .subject-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+
+        /* ================= ROOM ================= */
+
+        .room-box {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .room-badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 8px 12px;
+
+            border-radius: 30px;
+
+            background: #dcfce7;
+            color: #166534;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        /* ================= EMPTY ================= */
+
+        .empty-state {
+            padding: 70px 20px;
+
+            text-align: center;
+
+            border-radius: 22px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 15px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 32px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            margin-top: 30px;
+
+            padding: 18px;
+
+            color: #94a3b8;
+
+            text-align: center;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 950px) {
+
+            .class-row {
+                grid-template-columns:
+                    130px 1fr 140px;
+            }
+        }
+
+        @media (max-width: 760px) {
+
+            .sidebar {
+                position: static;
+
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .overview-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .class-row {
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+
+                padding: 17px 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🎓
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Smart Campus
+            </h2>
+
+            <span>
+                Student Portal
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-label">
+        MAIN MENU
+    </div>
+
+
+    <a href="/dashboard">
+        🏠 Dashboard
+    </a>
+
+    <a href="/timetable" class="active">
+        📅 Timetable
+    </a>
+
+    <a href="/notices">
+        📢 Notices
+    </a>
+
+    <a href="/courses">
+        📚 Courses
+    </a>
+
+    <a href="/attendance">
+        📊 My Attendance
+    </a>
+
+    <a href="/assignments">
+        📝 My Assignments
+    </a>
+
+    <a href="/results">
+        🎓 My Results
+    </a>
+
+    <a href="/chatbot">
+        🤖 AI Assistant
+    </a>
+
+    <a href="/profile">
+        👤 Profile
+    </a>
+
+    <a href="/logout" class="logout-link">
+        🚪 Logout
+    </a>
+
+</div>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                📅 ACADEMIC WEEKLY PLANNER
+            </div>
+
+            <h1>
+                My Smart Timetable
+            </h1>
+
+            <p>
+                Plan your academic week with a clear view
+                of subjects, class timings and classroom locations.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- OVERVIEW -->
+
+    <div class="overview-card">
+
+        <div class="overview-left">
+
+            <div class="overview-icon">
+                🗓️
+            </div>
+
+            <div class="overview-text">
+
+                <h3>
+                    Weekly Schedule Overview
+                </h3>
+
+                <p>
+                    Your complete academic timetable
+                    organized day by day.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="overview-badge">
+            {{ timetable|length }} Scheduled Days
+        </div>
+
+    </div>
+
+
+
+    <!-- TIMETABLE -->
+
+    {% if timetable %}
+
+    <div class="timetable-container">
+
+
+        {% for day, classes in timetable.items() %}
+
+        <div class="day-card">
+
+
+            <!-- DAY HEADER -->
+
+            <div class="day-header">
+
+                <div class="day-title">
+
+                    <div class="day-icon">
+                        📘
+                    </div>
+
+                    {{ day.title() }}
+
+                </div>
+
+
+                <div class="class-count">
+
+                    {{ classes|length }}
+
+                    {% if classes|length == 1 %}
+                        Class
+                    {% else %}
+                        Classes
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CLASS LIST -->
+
+            <div class="class-list">
+
+
+                {% for item in classes %}
+
+                <div class="class-row">
+
+
+                    <!-- TIME -->
+
+                    <div class="time-box">
+
+                        <div class="time-icon">
+                            ⏰
+                        </div>
+
+                        <span class="time-badge">
+                            {{ item.time }}
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- SUBJECT -->
+
+                    <div class="subject-box">
+
+                        <div class="subject-dot"></div>
+
+                        <div class="subject-name">
+                            {{ item.subject }}
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ROOM -->
+
+                    <div class="room-box">
+
+                        <span class="room-badge">
+                            📍 {{ item.room }}
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+                {% endfor %}
+
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            📭
+        </div>
+
+        <h3>
+            No Timetable Available
+        </h3>
+
+        <p>
+            Your class schedule will appear here
+            after the administrator adds timetable records.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        AI Smart Campus Assistant • Smart Academic Planner
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

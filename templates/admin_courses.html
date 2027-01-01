@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Courses | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #172033;
+
+            background:
+                radial-gradient(circle at top right, rgba(124,58,237,0.13), transparent 28%),
+                radial-gradient(circle at bottom left, rgba(37,99,235,0.10), transparent 30%),
+                #f5f7fb;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 270px;
+            height: 100vh;
+
+            padding: 28px 18px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #07101f,
+                    #111827,
+                    #0f172a
+                );
+
+            box-shadow:
+                10px 0 35px rgba(15,23,42,0.12);
+
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 8px 28px;
+            margin-bottom: 24px;
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            font-size: 23px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px rgba(79,70,229,0.35);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 4px;
+
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .menu-label {
+            margin: 0 12px 10px;
+
+            color: #64748b;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 14px;
+            margin-bottom: 6px;
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            transform: translateX(4px);
+        }
+
+        .sidebar .active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 24px rgba(79,70,229,0.25);
+        }
+
+        .sidebar .student-site {
+            margin-top: 18px;
+
+            color: #bfdbfe;
+
+            background:
+                rgba(37,99,235,0.10);
+        }
+
+        .sidebar .student-site:hover {
+            color: white;
+            background: #2563eb;
+        }
+
+        .sidebar .logout-link {
+            margin-top: 8px;
+
+            color: #fecaca;
+
+            background:
+                rgba(220,38,38,0.10);
+        }
+
+        .sidebar .logout-link:hover {
+            color: white;
+            background: #dc2626;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 270px;
+            padding: 30px;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+
+            padding: 35px 38px;
+
+            margin-bottom: 24px;
+
+            border-radius: 26px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    125deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 20px 50px rgba(79,70,229,0.20);
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            top: -140px;
+            right: -80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            bottom: -100px;
+            right: 170px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.07);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 7px 13px;
+            margin-bottom: 13px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.14);
+
+            font-size: 11px;
+            font-weight: bold;
+
+            letter-spacing: 0.7px;
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            max-width: 720px;
+
+            color: #ddd6fe;
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* ================= TOP AREA ================= */
+
+        .top-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0,1.4fr)
+                minmax(260px,0.6fr);
+
+            gap: 20px;
+
+            margin-bottom: 26px;
+        }
+
+
+        /* ================= ADD COURSE ================= */
+
+        .form-card {
+            padding: 26px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255,255,255,0.97);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 12px 35px rgba(15,23,42,0.07);
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .form-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #dcfce7,
+                    #dbeafe
+                );
+
+            font-size: 21px;
+        }
+
+        .form-header h2 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .form-header p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .input-label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #475569;
+
+            font-size: 11px;
+            font-weight: bold;
+
+            letter-spacing: 0.5px;
+        }
+
+        .course-input {
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border: 1px solid #dbe2ea;
+            border-radius: 13px;
+
+            outline: none;
+
+            background: #f8fafc;
+
+            color: #1e293b;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .course-input:focus {
+            border-color: #818cf8;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(99,102,241,0.08);
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            margin-top: 14px;
+        }
+
+        .helper-text {
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .add-btn {
+            border: none;
+
+            padding: 12px 18px;
+
+            border-radius: 11px;
+
+            color: white;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 9px 22px
+                rgba(79,70,229,0.22);
+
+            transition: 0.2s;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 12px 28px
+                rgba(79,70,229,0.28);
+        }
+
+
+        /* ================= SUMMARY ================= */
+
+        .summary-card {
+            position: relative;
+            overflow: hidden;
+
+            padding: 26px;
+
+            border-radius: 22px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #0f172a,
+                    #1e1b4b
+                );
+
+            box-shadow:
+                0 12px 35px
+                rgba(15,23,42,0.16);
+        }
+
+        .summary-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            right: -50px;
+            bottom: -60px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(124,58,237,0.20);
+        }
+
+        .summary-label {
+            color: #a5b4fc;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 1px;
+        }
+
+        .summary-number {
+            margin-top: 15px;
+
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .summary-title {
+            margin-top: 4px;
+
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .summary-text {
+            margin-top: 10px;
+
+            color: #cbd5e1;
+
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .summary-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            margin-top: 20px;
+
+            padding: 8px 11px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(34,197,94,0.14);
+
+            color: #bbf7d0;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+
+        /* ================= SECTION ================= */
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 16px;
+        }
+
+        .section-head h2 {
+            font-size: 20px;
+        }
+
+        .section-count {
+            padding: 7px 11px;
+
+            border-radius: 30px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+
+        /* ================= COURSE GRID ================= */
+
+        .course-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,minmax(0,1fr));
+
+            gap: 18px;
+        }
+
+        .course-card {
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            min-height: 135px;
+
+            padding: 20px;
+
+            border-radius: 19px;
+
+            background:
+                rgba(255,255,255,0.97);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 8px 25px
+                rgba(15,23,42,0.05);
+
+            transition: 0.25s;
+        }
+
+        .course-card::before {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            height: 100%;
+            width: 5px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 16px 36px
+                rgba(79,70,229,0.10);
+        }
+
+        .course-left {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+
+            min-width: 0;
+        }
+
+        .course-icon {
+            width: 54px;
+            height: 54px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 23px;
+        }
+
+        .course-info {
+            min-width: 0;
+        }
+
+        .course-number {
+            display: inline-block;
+
+            margin-bottom: 7px;
+
+            padding: 4px 8px;
+
+            border-radius: 20px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 9px;
+            font-weight: bold;
+        }
+
+        .course-name {
+            color: #1e293b;
+
+            font-size: 15px;
+            font-weight: 800;
+
+            line-height: 1.4;
+        }
+
+        .course-meta {
+            margin-top: 5px;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+        }
+
+        .course-actions {
+            flex-shrink: 0;
+        }
+
+        .delete-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            padding: 9px 12px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            color: #b91c1c;
+
+            background: #fee2e2;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: white;
+            background: #dc2626;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ================= EMPTY ================= */
+
+        .empty-state {
+            grid-column: 1 / -1;
+
+            padding: 70px 20px;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 15px;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 31px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= TIP ================= */
+
+        .tip-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-top: 24px;
+
+            padding: 17px 20px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+
+            color: #4338ca;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            margin-top: 28px;
+
+            padding: 18px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1050px) {
+
+            .top-grid,
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 760px) {
+
+            .sidebar {
+                position: static;
+
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .form-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .add-btn {
+                width: 100%;
+            }
+
+            .course-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .course-actions,
+            .delete-btn {
+                width: 100%;
+            }
+
+            .delete-btn {
+                justify-content: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            ⚙️
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Admin Control
+            </h2>
+
+            <span>
+                Smart Campus
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-label">
+        ADMIN MENU
+    </div>
+
+
+    <a href="/admin">
+        🏠 Dashboard
+    </a>
+
+    <a href="/admin/notices">
+        📢 Manage Notices
+    </a>
+
+    <a
+        href="/admin/courses"
+        class="active"
+    >
+        📚 Manage Courses
+    </a>
+
+    <a href="/admin/timetable">
+        📅 Manage Timetable
+    </a>
+
+    <a href="/admin/attendance">
+        📊 Manage Attendance
+    </a>
+
+    <a href="/admin/assignments">
+        📝 Manage Assignments
+    </a>
+
+    <a href="/admin/results">
+        🎓 Manage Results
+    </a>
+
+    <a
+        href="/dashboard"
+        class="student-site"
+    >
+        🌐 Student Website
+    </a>
+
+    <a
+        href="/admin/logout"
+        class="logout-link"
+    >
+        🚪 Admin Logout
+    </a>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                📚 ADMIN ACADEMIC COURSE CENTER
+            </div>
+
+            <h1>
+                Manage Courses
+            </h1>
+
+            <p>
+                Add, review and manage academic subjects
+                available to students in your Smart Campus system.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TOP ================= -->
+
+    <div class="top-grid">
+
+
+        <!-- ADD COURSE -->
+
+        <div class="form-card">
+
+            <div class="form-header">
+
+                <div class="form-icon">
+                    ➕
+                </div>
+
+                <div>
+
+                    <h2>
+                        Add New Course
+                    </h2>
+
+                    <p>
+                        Add a new academic subject to the student portal.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="/admin/courses"
+            >
+
+                <label
+                    for="course"
+                    class="input-label"
+                >
+                    COURSE NAME
+                </label>
+
+
+                <input
+                    type="text"
+                    name="course"
+                    id="course"
+                    class="course-input"
+                    placeholder="Example: Data Science"
+                    required
+                >
+
+
+                <div class="form-footer">
+
+                    <div class="helper-text">
+                        📚 Added courses automatically appear on the student Courses page.
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="add-btn"
+                    >
+                        ➕ Add Course
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                ACADEMIC CATALOG
+            </div>
+
+            <div class="summary-number">
+                {{ courses|length }}
+            </div>
+
+            <div class="summary-title">
+
+                {% if courses|length == 1 %}
+                    Active Course
+                {% else %}
+                    Active Courses
+                {% endif %}
+
+            </div>
+
+            <div class="summary-text">
+                Subjects currently available
+                to students in Smart Campus.
+            </div>
+
+            <div class="summary-status">
+                ● Course System Active
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= COURSES ================= -->
+
+    <div class="section-head">
+
+        <h2>
+            🎓 Current Courses
+        </h2>
+
+        <div class="section-count">
+
+            {{ courses|length }}
+
+            {% if courses|length == 1 %}
+                COURSE
+            {% else %}
+                COURSES
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="course-grid">
+
+
+        {% if courses %}
+
+
+            {% for course in courses %}
+
+            <div class="course-card">
+
+
+                <div class="course-left">
+
+
+                    <!-- ICON -->
+
+                    <div class="course-icon">
+
+                        {% if "Internet Programming" in course[1] %}
+                            🌐
+
+                        {% elif "Digital Marketing" in course[1] %}
+                            📱
+
+                        {% elif "Data Structure" in course[1] or "DBMS" in course[1] %}
+                            🗄️
+
+                        {% elif "Database Management System" in course[1] or "DBMS" in course[1] %}
+                            🧑‍💻
+
+                        {% elif "Object-Oriented Software Engineering" in course[1] %}
+                            📊
+
+                        {% elif "Artificial" in course[1] or "AI" in course[1] %}
+                            🤖
+
+                        {% elif "Computational Statistics Using R" in course[1] %}
+                            🏫
+
+                        {% elif "Universal Human Values" in course[1] %}
+                            🧠
+
+                        {% else %}
+                            📘
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- INFO -->
+
+                    <div class="course-info">
+
+                        <div class="course-number">
+                            COURSE {{ loop.index }}
+                        </div>
+
+                        <div class="course-name">
+                            {{ course[1] }}
+                        </div>
+
+                        <div class="course-meta">
+                            🎓 MCA Academic Subject
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- DELETE -->
+
+                <div class="course-actions">
+
+                    <a
+                        href="/admin/courses/delete/{{ course[0] }}"
+                        class="delete-btn"
+                        onclick="return confirm('Are you sure you want to delete this course?');"
+                    >
+                        🗑 Delete
+                    </a>
+
+                </div>
+
+
+            </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📚
+                </div>
+
+                <h3>
+                    No Courses Available
+                </h3>
+
+                <p>
+                    Add your first academic course
+                    using the form above.
+                </p>
+
+            </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- TIP -->
+
+    <div class="tip-box">
+        💡
+        <div>
+            <strong>Admin Tip:</strong>
+            Course names added here are used across student and academic management modules.
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        AI Smart Campus Assistant • Admin Course Management
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Results | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #172033;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(124, 58, 237, 0.12),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at bottom left,
+                    rgba(37, 99, 235, 0.10),
+                    transparent 30%
+                ),
+                #f5f7fb;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 260px;
+            height: 100vh;
+
+            padding: 28px 18px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #0b1120,
+                    #111827,
+                    #0f172a
+                );
+
+            box-shadow:
+                10px 0 35px
+                rgba(15, 23, 42, 0.10);
+
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 8px 28px;
+            margin-bottom: 24px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.08);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            font-size: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(79,70,229,0.35);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 4px;
+
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .menu-label {
+            margin: 0 12px 10px;
+
+            color: #64748b;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 14px;
+            margin-bottom: 6px;
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            transform: translateX(4px);
+        }
+
+        .sidebar .active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 24px
+                rgba(79,70,229,0.25);
+        }
+
+        .sidebar .logout-link {
+            margin-top: 18px;
+
+            color: #fecaca;
+
+            background:
+                rgba(220,38,38,0.10);
+        }
+
+        .sidebar .logout-link:hover {
+            color: white;
+            background: #dc2626;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+
+            padding: 35px 38px;
+            margin-bottom: 24px;
+
+            border-radius: 26px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    125deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(79,70,229,0.20);
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            top: -140px;
+            right: -80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            bottom: -100px;
+            right: 170px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.07);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 7px 13px;
+            margin-bottom: 13px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.14);
+
+            font-size: 11px;
+            font-weight: bold;
+
+            letter-spacing: 0.7px;
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            max-width: 700px;
+
+            color: #ddd6fe;
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* ================= OVERVIEW ================= */
+
+        .overview-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 20px 23px;
+            margin-bottom: 26px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.95);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+        }
+
+        .overview-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .overview-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 21px;
+        }
+
+        .overview-text h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .overview-text p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .result-count {
+            padding: 8px 14px;
+
+            border-radius: 30px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+
+        /* ================= RESULT GRID ================= */
+
+        .results-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+
+        .result-card {
+            position: relative;
+            overflow: hidden;
+
+            padding: 24px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255,255,255,0.97);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+
+            transition: 0.25s;
+        }
+
+        .result-card::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #4f46e5,
+                    #7c3aed,
+                    #22d3ee
+                );
+        }
+
+        .result-card:hover {
+            transform: translateY(-6px);
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 18px 42px
+                rgba(79,70,229,0.12);
+        }
+
+
+        /* ================= RESULT TOP ================= */
+
+        .result-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            gap: 15px;
+
+            margin-bottom: 22px;
+        }
+
+        .subject-area {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .subject-icon {
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #e0e7ff
+                );
+
+            font-size: 23px;
+        }
+
+        .subject-info h3 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .exam-badge {
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status-pass {
+            padding: 7px 11px;
+
+            border-radius: 30px;
+
+            background: #dcfce7;
+            color: #166534;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status-fail {
+            padding: 7px 11px;
+
+            border-radius: 30px;
+
+            background: #fee2e2;
+            color: #991b1b;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+
+        /* ================= PERFORMANCE BODY ================= */
+
+        .result-body {
+            display: grid;
+
+            grid-template-columns:
+                145px 1fr;
+
+            gap: 24px;
+
+            align-items: center;
+        }
+
+
+        /* SCORE CIRCLE */
+
+        .score-circle {
+            width: 135px;
+            height: 135px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+
+            background:
+                conic-gradient(
+                    #6d28d9
+                    calc(var(--score) * 1%),
+                    #e5e7eb 0
+                );
+        }
+
+        .score-circle::before {
+            content: "";
+
+            position: absolute;
+
+            width: 105px;
+            height: 105px;
+
+            border-radius: 50%;
+
+            background: white;
+        }
+
+        .score-value {
+            position: relative;
+            z-index: 2;
+
+            text-align: center;
+        }
+
+        .score-value strong {
+            display: block;
+
+            color: #5b21b6;
+
+            font-size: 26px;
+        }
+
+        .score-value span {
+            color: #94a3b8;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+
+        /* MARKS DETAILS */
+
+        .marks-panel {
+            min-width: 0;
+        }
+
+        .mark-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 11px 0;
+
+            border-bottom:
+                1px solid #eef2f7;
+        }
+
+        .mark-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .mark-label {
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+        .mark-value {
+            color: #1e293b;
+
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+
+        /* PROGRESS */
+
+        .progress-area {
+            margin-top: 16px;
+        }
+
+        .progress-head {
+            display: flex;
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .progress-head span:first-child {
+            color: #64748b;
+        }
+
+        .progress-head span:last-child {
+            color: #4f46e5;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+
+            background: #e5e7eb;
+        }
+
+        .progress-fill {
+            height: 100%;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+        }
+
+
+        /* PERFORMANCE LABEL */
+
+        .performance-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            margin-top: 15px;
+
+            padding: 8px 11px;
+
+            border-radius: 30px;
+
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .excellent {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .good {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .average {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .needs-improvement {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        /* ================= EMPTY ================= */
+
+        .empty-state {
+            padding: 75px 25px;
+
+            text-align: center;
+
+            border-radius: 22px;
+
+            background: white;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 16px;
+
+            border-radius: 23px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 34px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* ================= TIP ================= */
+
+        .result-tip {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-top: 24px;
+
+            padding: 18px 20px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+
+            color: #4338ca;
+
+            font-size: 13px;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            margin-top: 28px;
+
+            padding: 18px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1100px) {
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 760px) {
+
+            .sidebar {
+                position: static;
+
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .overview-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .result-body {
+                grid-template-columns: 1fr;
+            }
+
+            .score-circle {
+                margin: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🎓
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Smart Campus
+            </h2>
+
+            <span>
+                Student Portal
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-label">
+        MAIN MENU
+    </div>
+
+
+    <a href="/dashboard">
+        🏠 Dashboard
+    </a>
+
+    <a href="/timetable">
+        📅 Timetable
+    </a>
+
+    <a href="/notices">
+        📢 Notices
+    </a>
+
+    <a href="/courses">
+        📚 Courses
+    </a>
+
+    <a href="/attendance">
+        📊 My Attendance
+    </a>
+
+    <a href="/assignments">
+        📝 My Assignments
+    </a>
+
+    <a href="/results" class="active">
+        🎓 My Results
+    </a>
+
+    <a href="/chatbot">
+        🤖 AI Assistant
+    </a>
+
+    <a href="/profile">
+        👤 Profile
+    </a>
+
+    <a href="/logout" class="logout-link">
+        🚪 Logout
+    </a>
+
+</div>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🎓 ACADEMIC PERFORMANCE CENTER
+            </div>
+
+            <h1>
+                My Results
+            </h1>
+
+            <p>
+                Review your subject-wise marks,
+                percentages and overall exam performance
+                in one smart dashboard.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- OVERVIEW -->
+
+    <div class="overview-card">
+
+        <div class="overview-left">
+
+            <div class="overview-icon">
+                📊
+            </div>
+
+            <div class="overview-text">
+
+                <h3>
+                    Result Overview
+                </h3>
+
+                <p>
+                    Your recorded examination
+                    performance and marks.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="result-count">
+
+            {{ results|length }}
+
+            {% if results|length == 1 %}
+                Result
+            {% else %}
+                Results
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= RESULTS ================= -->
+
+    {% if results %}
+
+    <div class="results-grid">
+
+
+        {% for result in results %}
+
+            {% set percentage =
+                ((result[2] / result[3]) * 100)
+                if result[3] > 0
+                else 0
+            %}
+
+
+            <div class="result-card">
+
+
+                <!-- RESULT TOP -->
+
+                <div class="result-top">
+
+
+                    <div class="subject-area">
+
+                        <div class="subject-icon">
+
+                            {% if "Python" in result[0] %}
+                                🐍
+
+                            {% elif "Java" in result[0] %}
+                                ☕
+
+                            {% elif "Database" in result[0]
+                                or "DBMS" in result[0] %}
+                                🗄️
+
+                            {% elif "Web" in result[0] %}
+                                🌐
+
+                            {% elif "Artificial" in result[0]
+                                or "AI" in result[0] %}
+                                🤖
+
+                            {% elif "Cloud" in result[0] %}
+                                ☁️
+
+                            {% elif "Machine" in result[0] %}
+                                🧠
+
+                            {% else %}
+                                📘
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="subject-info">
+
+                            <h3>
+                                {{ result[0] }}
+                            </h3>
+
+                            <span class="exam-badge">
+                                📝 {{ result[1] }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if percentage >= 40 %}
+
+                        <span class="status-pass">
+                            ✅ PASS
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-fail">
+                            ❌ FAIL
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- BODY -->
+
+                <div class="result-body">
+
+
+                    <!-- SCORE CIRCLE -->
+
+                    <div
+                        class="score-circle"
+                        data-score="{{ percentage }}"
+                    >
+
+                        <div class="score-value">
+
+                            <strong>
+                                {{ "%.1f"|format(percentage) }}%
+                            </strong>
+
+                            <span>
+                                SCORE
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DETAILS -->
+
+                    <div class="marks-panel">
+
+
+                        <div class="mark-row">
+
+                            <span class="mark-label">
+                                Marks Obtained
+                            </span>
+
+                            <span class="mark-value">
+                                {{ result[2] }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="mark-row">
+
+                            <span class="mark-label">
+                                Total Marks
+                            </span>
+
+                            <span class="mark-value">
+                                {{ result[3] }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="progress-area">
+
+                            <div class="progress-head">
+
+                                <span>
+                                    Overall Performance
+                                </span>
+
+                                <span>
+                                    {{ "%.1f"|format(percentage) }}%
+                                </span>
+
+                            </div>
+
+
+                            <div class="progress-track">
+
+                                <div
+                                    class="progress-fill"
+                                    data-progress="{{ percentage }}"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        {% if percentage >= 75 %}
+
+                            <div class="performance-badge excellent">
+                                🌟 Excellent Performance
+                            </div>
+
+                        {% elif percentage >= 60 %}
+
+                            <div class="performance-badge good">
+                                👍 Good Performance
+                            </div>
+
+                        {% elif percentage >= 40 %}
+
+                            <div class="performance-badge average">
+                                📘 Average Performance
+                            </div>
+
+                        {% else %}
+
+                            <div class="performance-badge needs-improvement">
+                                📈 Needs Improvement
+                            </div>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        {% endfor %}
+
+
+    </div>
+
+
+
+    <!-- TIP -->
+
+    <div class="result-tip">
+
+        💡
+        <div>
+            <strong>Performance Tip:</strong>
+            Review subjects with lower scores and use your timetable,
+            assignments and attendance records to improve consistently.
+        </div>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- EMPTY -->
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            🎓
+        </div>
+
+        <h3>
+            No Results Available Yet
+        </h3>
+
+        <p>
+            Your examination results will appear here
+            after the administrator publishes your marks.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+
+    <div class="footer">
+        AI Smart Campus Assistant • Academic Performance Center
+    </div>
+
+
+</div>
+
+
+<script>
+    document.querySelectorAll(".score-circle").forEach(function(circle) {
+
+        let score = Number(circle.dataset.score) || 0;
+
+        if (score < 0) score = 0;
+        if (score > 100) score = 100;
+
+        circle.style.setProperty("--score", score);
+    });
+
+
+    document.querySelectorAll(".progress-fill").forEach(function(bar) {
+
+        let progress = Number(bar.dataset.progress) || 0;
+
+        if (progress < 0) progress = 0;
+        if (progress > 100) progress = 100;
+
+        bar.style.width = progress + "%";
+    });
+</script>
+
+
+</body>
+
+</html>

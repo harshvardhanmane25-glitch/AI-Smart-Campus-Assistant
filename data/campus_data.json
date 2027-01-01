@@ -1,0 +1,152 @@
+{
+  "college": "AI Smart Campus",
+
+  "courses": [
+    "Object Oriented Software Engineering (OOSE)",
+    "Artificial Intelligence (AI)",
+    "Data Structure (DS)",
+    "Digital Marketing (DM)",
+    "Database Management System (DBMS)",
+    "Internet Programming (IP)",
+    "Statistics",
+    "Universal Human Values (UHV)"
+  ],
+
+  "timetable": {
+    "monday": [
+      {
+        "time": "11:10 AM - 12:10 PM",
+        "subject": "OOSE",
+        "room": "218"
+      },
+      {
+        "time": "12:10 PM - 1:10 PM",
+        "subject": "Artificial Intelligence",
+        "room": "218"
+      },
+      {
+        "time": "1:50 PM - 2:50 PM",
+        "subject": "Data Structure",
+        "room": "220"
+      },
+      {
+        "time": "2:50 PM - 3:50 PM",
+        "subject": "DBMS",
+        "room": "219"
+      }
+    ],
+
+    "tuesday": [
+      {
+        "time": "10:00 AM - 11:00 AM",
+        "subject": "Internet Programming",
+        "room": "115"
+      },
+      {
+        "time": "11:10 AM - 12:10 PM",
+        "subject": "OOSE",
+        "room": "218"
+      },
+      {
+        "time": "12:10 PM - 1:10 PM",
+        "subject": "Artificial Intelligence",
+        "room": "218"
+      },
+      {
+        "time": "1:50 PM - 2:50 PM",
+        "subject": "Data Structure",
+        "room": "218"
+      },
+      {
+        "time": "2:50 PM - 3:50 PM",
+        "subject": "UHV",
+        "room": "218"
+      },
+      {
+        "time": "4:00 PM - 5:00 PM",
+        "subject": "DBMS",
+        "room": "218"
+      }
+    ],
+
+    "wednesday": [
+      {
+        "time": "11:10 AM - 12:10 PM",
+        "subject": "DM",
+        "room": "218"
+      },
+      {
+        "time": "12:10 PM - 1:10 PM",
+        "subject": "Self Study",
+        "room": "-"
+      },
+      {
+        "time": "1:50 PM - 2:50 PM",
+        "subject": "OOSE",
+        "room": "218"
+      },
+      {
+        "time": "2:50 PM - 3:50 PM",
+        "subject": "Statistics",
+        "room": "218"
+      },
+      {
+        "time": "4:00 PM - 5:00 PM",
+        "subject": "UHV",
+        "room": "218"
+      }
+    ],
+
+    "thursday": [
+      {
+        "time": "11:10 AM - 12:10 PM",
+        "subject": "Artificial Intelligence",
+        "room": "218"
+      },
+      {
+        "time": "12:10 PM - 1:10 PM",
+        "subject": "Data Structure",
+        "room": "218"
+      },
+      {
+        "time": "1:50 PM - 2:50 PM",
+        "subject": "Statistics",
+        "room": "218"
+      },
+      {
+        "time": "2:50 PM - 3:50 PM",
+        "subject": "Internet Programming",
+        "room": "218"
+      }
+    ],
+
+    "friday": [
+      {
+        "time": "11:10 AM - 12:10 PM",
+        "subject": "Statistics",
+        "room": "218"
+      },
+      {
+        "time": "12:10 PM - 1:10 PM",
+        "subject": "DM",
+        "room": "218"
+      },
+      {
+        "time": "1:50 PM - 2:50 PM",
+        "subject": "Artificial Intelligence",
+        "room": "218"
+      },
+      {
+        "time": "2:50 PM - 3:50 PM",
+        "subject": "DBMS",
+        "room": "218"
+      }
+    ]
+  },
+
+  "notices": [
+    "Internal examination schedule has been announced.",
+    "Assignment submission deadline is 5 September.",
+    "AI seminar will be conducted in the auditorium."
+  ]
+}

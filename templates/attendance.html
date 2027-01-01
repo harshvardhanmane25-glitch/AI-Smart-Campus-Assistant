@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Attendance | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at top right, rgba(124,58,237,.12), transparent 30%),
+                radial-gradient(circle at bottom left, rgba(37,99,235,.10), transparent 35%),
+                #f5f7fb;
+            color: #111827;
+            min-height: 100vh;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            padding: 28px 18px;
+            background:
+                linear-gradient(
+                    180deg,
+                    #0f172a,
+                    #111827
+                );
+            color: white;
+            overflow-y: auto;
+
+            box-shadow: 8px 0 25px rgba(15, 23, 42, .08);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 38px;
+            padding: 0 8px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            font-size: 22px;
+
+            box-shadow:
+                0 8px 20px
+                rgba(79, 70, 229, .35);
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            line-height: 1.1;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #64748b;
+            margin: 0 12px 12px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            text-decoration: none;
+
+            color: #cbd5e1;
+
+            padding: 13px 14px;
+            margin-bottom: 7px;
+
+            border-radius: 12px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: .25s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255,255,255,.08);
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 20px
+                rgba(79, 70, 229, .25);
+        }
+
+        .sidebar .logout {
+            margin-top: 20px;
+            color: #fecaca;
+            background: rgba(220,38,38,.12);
+        }
+
+        .sidebar .logout:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 245px;
+            padding: 32px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+
+            overflow: hidden;
+
+            border-radius: 24px;
+
+            padding: 34px 38px;
+
+            margin-bottom: 26px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4338ca,
+                    #6d28d9,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 18px 45px
+                rgba(79, 70, 229, .20);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+
+            width: 240px;
+            height: 240px;
+
+            right: -70px;
+            top: -90px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.10);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            right: 120px;
+            bottom: -100px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.07);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 6px 12px;
+
+            margin-bottom: 12px;
+
+            border-radius: 30px;
+
+            background: rgba(255,255,255,.15);
+
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #ddd6fe;
+        }
+
+
+        /* ================= STATS ================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            position: relative;
+
+            background: rgba(255,255,255,.90);
+
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255,255,255,.7);
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,.06);
+
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 18px 35px
+                rgba(15,23,42,.10);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            font-size: 19px;
+        }
+
+        .blue-icon {
+            background: #dbeafe;
+        }
+
+        .green-icon {
+            background: #dcfce7;
+        }
+
+        .red-icon {
+            background: #fee2e2;
+        }
+
+        .purple-icon {
+            background: #ede9fe;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .green {
+            color: #16a34a;
+        }
+
+        .red {
+            color: #dc2626;
+        }
+
+        .purple {
+            color: #6d28d9;
+        }
+
+
+        /* ================= MAIN CONTENT ================= */
+
+        .content-grid {
+            display: grid;
+
+            grid-template-columns:
+                minmax(0, 1fr) 300px;
+
+            gap: 22px;
+        }
+
+        .records-card,
+        .performance-card {
+            background: rgba(255,255,255,.94);
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(15,23,42,.07);
+
+            border: 1px solid #eef2f7;
+        }
+
+        .records-card {
+            padding: 26px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 22px;
+        }
+
+        .section-head h2 {
+            font-size: 21px;
+        }
+
+        .record-count {
+            background: #eef2ff;
+            color: #4f46e5;
+
+            padding: 7px 12px;
+
+            border-radius: 30px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        /* ================= TABLE ================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background:
+                linear-gradient(
+                    90deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+
+            font-size: 13px;
+
+            color: #475569;
+
+            border-bottom:
+                1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 16px;
+
+            border-bottom:
+                1px solid #eef2f7;
+
+            font-size: 14px;
+
+            color: #334155;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #fafaff;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            padding: 7px 11px;
+
+            border-radius: 30px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-present {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-absent {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 32px;
+        }
+
+        .empty-state h3 {
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+
+        /* ================= PERFORMANCE ================= */
+
+        .performance-card {
+            padding: 26px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            text-align: center;
+        }
+
+        .progress-circle {
+    width: 170px;
+    height: 170px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: conic-gradient(
+        #6d28d9 calc(var(--attendance) * 1%),
+        #e5e7eb 0
+    );
+
+    position: relative;
+    margin-bottom: 22px;
+}
+
+        .progress-circle::before {
+            content: "";
+
+            width: 135px;
+            height: 135px;
+
+            border-radius: 50%;
+
+            background: white;
+
+            position: absolute;
+        }
+
+        .progress-value {
+            position: relative;
+            z-index: 2;
+
+            font-size: 31px;
+            font-weight: 800;
+            color: #5b21b6;
+        }
+
+        .performance-text {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .attendance-message {
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 13px;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .good-attendance {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .low-attendance {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .no-attendance {
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 760px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            🎓
+        </div>
+
+        <h2>
+            Smart<br>Campus
+        </h2>
+    </div>
+
+    <div class="menu-title">
+        STUDENT MENU
+    </div>
+
+    <a href="/dashboard">
+        🏠 Dashboard
+    </a>
+
+    <a href="/timetable">
+        📅 Timetable
+    </a>
+
+    <a href="/notices">
+        📢 Notices
+    </a>
+
+    <a href="/courses">
+        📚 Courses
+    </a>
+
+    <a href="/attendance" class="active">
+        📊 My Attendance
+    </a>
+
+    <a href="/assignments">
+        📝 My Assignments
+    </a>
+
+    <a href="/results">
+        🎓 My Results
+    </a>
+
+    <a href="/chatbot">
+        🤖 AI Assistant
+    </a>
+
+    <a href="/profile">
+        👤 Profile
+    </a>
+
+    <a href="/logout" class="logout">
+        🚪 Logout
+    </a>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                📊 STUDENT PERFORMANCE
+            </div>
+
+            <h1>
+                My Attendance
+            </h1>
+
+            <p>
+                Track your classes, attendance records
+                and overall academic presence.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-title">
+                    TOTAL CLASSES
+                </div>
+
+                <div class="stat-icon blue-icon">
+                    📚
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ total_classes }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-title">
+                    PRESENT
+                </div>
+
+                <div class="stat-icon green-icon">
+                    ✅
+                </div>
+
+            </div>
+
+            <div class="stat-number green">
+                {{ present_classes }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-title">
+                    ABSENT
+                </div>
+
+                <div class="stat-icon red-icon">
+                    ❌
+                </div>
+
+            </div>
+
+            <div class="stat-number red">
+                {{ absent_classes }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-title">
+                    ATTENDANCE
+                </div>
+
+                <div class="stat-icon purple-icon">
+                    📈
+                </div>
+
+            </div>
+
+            <div class="stat-number purple">
+                {{ percentage }}%
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTENT -->
+    <div class="content-grid">
+
+
+        <!-- ATTENDANCE RECORDS -->
+        <div class="records-card">
+
+            <div class="section-head">
+
+                <h2>
+                    📋 Attendance Records
+                </h2>
+
+                <div class="record-count">
+                    {{ total_classes }} Records
+                </div>
+
+            </div>
+
+
+            {% if records %}
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>SUBJECT</th>
+                            <th>DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for record in records %}
+
+                        <tr>
+
+                            <td>
+                                <strong>
+                                    {{ record[0] }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                📅 {{ record[1] }}
+                            </td>
+
+                            <td>
+
+                                {% if record[2] == "Present" %}
+
+                                    <span class="status status-present">
+                                        ● Present
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status status-absent">
+                                        ● Absent
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <div class="empty-icon">
+                    📭
+                </div>
+
+                <h3>
+                    No Attendance Records Yet
+                </h3>
+
+                <p>
+                    Your attendance records will appear here
+                    after the administrator marks attendance.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PERFORMANCE -->
+        <div class="performance-card">
+
+            <h2>
+                🎯 Performance
+            </h2>
+
+
+        <div
+    class="progress-circle"
+    style="--attendance: {{ percentage }};"
+>
+    <div class="progress-value">
+        {{ percentage }}%
+    </div>
+</div>
+
+
+            <div class="performance-text">
+
+                Your overall attendance
+                based on all recorded classes.
+
+            </div>
+
+
+            {% if total_classes == 0 %}
+
+                <div class="attendance-message no-attendance">
+                    📘 Attendance data not available yet.
+                </div>
+
+            {% elif percentage >= 75 %}
+
+                <div class="attendance-message good-attendance">
+                    ✅ Great! Your attendance is above 75%.
+                </div>
+
+            {% else %}
+
+                <div class="attendance-message low-attendance">
+                    ⚠️ Attendance is below 75%. Attend more classes.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

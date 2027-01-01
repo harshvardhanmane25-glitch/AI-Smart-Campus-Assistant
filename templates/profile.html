@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #172033;
+            background:
+                radial-gradient(circle at top right, rgba(124, 58, 237, 0.13), transparent 28%),
+                radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.10), transparent 30%),
+                #f5f7fb;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            padding: 28px 18px;
+            color: white;
+            background: linear-gradient(180deg, #0b1120, #111827, #0f172a);
+            box-shadow: 10px 0 35px rgba(15, 23, 42, 0.10);
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 28px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            box-shadow: 0 10px 25px rgba(79,70,229,0.35);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .menu-label {
+            margin: 0 12px 10px;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            margin-bottom: 6px;
+            border-radius: 12px;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255,255,255,0.07);
+            transform: translateX(4px);
+        }
+
+        .sidebar .active {
+            color: white;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            box-shadow: 0 8px 24px rgba(79,70,229,0.25);
+        }
+
+        .sidebar .logout-link {
+            margin-top: 18px;
+            color: #fecaca;
+            background: rgba(220,38,38,0.10);
+        }
+
+        .sidebar .logout-link:hover {
+            color: white;
+            background: #dc2626;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 35px 38px;
+            margin-bottom: 24px;
+            border-radius: 26px;
+            color: white;
+            background: linear-gradient(125deg, #312e81, #4f46e5, #7c3aed);
+            box-shadow: 0 20px 50px rgba(79,70,229,0.20);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -160px;
+            right: -80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            right: 170px;
+            bottom: -110px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 7px 13px;
+            margin-bottom: 13px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.14);
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 0.7px;
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: #ddd6fe;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ================= PROFILE LAYOUT ================= */
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            gap: 22px;
+        }
+
+        /* ================= IDENTITY CARD ================= */
+
+        .identity-card {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255,255,255,0.97);
+            border: 1px solid #eef2f7;
+            border-radius: 24px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 14px 38px rgba(15,23,42,0.08);
+        }
+
+        .identity-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #22d3ee);
+        }
+
+        .identity-label {
+            display: inline-block;
+            margin-bottom: 22px;
+            padding: 6px 11px;
+            border-radius: 30px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+        }
+
+        /* ================= PHOTO ================= */
+
+        .photo-ring {
+            width: 145px;
+            height: 145px;
+            margin: 0 auto 20px;
+            padding: 5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed, #22d3ee);
+            box-shadow: 0 14px 35px rgba(79,70,229,0.30);
+        }
+
+        .student-photo {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            border: 4px solid white;
+            background: #eef2ff;
+        }
+
+        .default-avatar {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #eef2ff;
+            border: 4px solid white;
+            font-size: 60px;
+        }
+
+        .student-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+
+        .student-email {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 15px;
+            word-break: break-word;
+        }
+
+        .student-badges {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .course-badge {
+            color: #4338ca;
+            background: #eef2ff;
+        }
+
+        .active-badge {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        /* ================= PHOTO UPLOAD ================= */
+
+        .photo-form {
+            padding-top: 20px;
+            border-top: 1px solid #eef2f7;
+        }
+
+        .upload-title {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .photo-form input[type="file"] {
+            display: none;
+        }
+
+        .choose-btn {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 9px;
+            border: 1px solid #c7d2fe;
+            border-radius: 12px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .choose-btn:hover {
+            background: #e0e7ff;
+            transform: translateY(-1px);
+        }
+
+        .upload-btn {
+            width: 100%;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            box-shadow: 0 9px 22px rgba(79,70,229,0.22);
+            transition: 0.2s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(79,70,229,0.28);
+        }
+
+        .selected-file {
+            margin-top: 10px;
+            color: #94a3b8;
+            font-size: 10px;
+            word-break: break-word;
+        }
+
+        /* ================= DETAILS CARD ================= */
+
+        .details-card {
+            background: rgba(255,255,255,0.97);
+            border: 1px solid #eef2f7;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 14px 38px rgba(15,23,42,0.07);
+        }
+
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .details-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .details-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #eef2ff, #ede9fe);
+            font-size: 19px;
+        }
+
+        .details-title h2 {
+            font-size: 20px;
+        }
+
+        .verified-badge {
+            padding: 7px 11px;
+            border-radius: 30px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* ================= INFORMATION GRID ================= */
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 16px;
+        }
+
+        .info-box {
+            position: relative;
+            min-height: 105px;
+            padding: 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f8fafc, #fbfdff);
+            border: 1px solid #e5e7eb;
+            transition: 0.25s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-3px);
+            border-color: #c7d2fe;
+            box-shadow: 0 10px 25px rgba(79,70,229,0.07);
+        }
+
+        .info-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #eef2ff;
+            font-size: 15px;
+        }
+
+        .info-label {
+            margin-bottom: 9px;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+        }
+
+        .info-value {
+            max-width: 82%;
+            color: #1e293b;
+            font-size: 15px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+
+        /* ================= ACCOUNT STATUS ================= */
+
+        .account-status {
+            position: relative;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 17px;
+            color: #166534;
+            background: linear-gradient(90deg, #ecfdf5, #dcfce7);
+            border: 1px solid #bbf7d0;
+            overflow: hidden;
+        }
+
+        .account-status::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            right: -30px;
+            top: -45px;
+            border-radius: 50%;
+            background: rgba(34,197,94,0.08);
+        }
+
+        .account-status h3 {
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        .account-status p {
+            max-width: 850px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* ================= CLICKABLE SERVICES ================= */
+
+        .services-heading {
+            margin-top: 23px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #475569;
+        }
+
+        .feature-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .feature-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 100px;
+
+            padding: 15px 10px;
+
+            border-radius: 14px;
+
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
+
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            border-color: #c7d2fe;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+
+            box-shadow:
+                0 12px 28px
+                rgba(79,70,229,0.12);
+        }
+
+        .feature-box .icon {
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 8px;
+
+            border-radius: 12px;
+
+            background: white;
+
+            font-size: 20px;
+
+            box-shadow:
+                0 5px 15px
+                rgba(15,23,42,0.06);
+        }
+
+        .feature-box span {
+            color: #475569;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .feature-box small {
+            display: block;
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+        .feature-box:hover span {
+            color: #4338ca;
+        }
+
+        /* ================= ACTIONS ================= */
+
+        .actions {
+            display: flex;
+            gap: 11px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+
+            padding: 12px 16px;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            transition: 0.2s;
+        }
+
+        .dashboard-btn {
+            color: white;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(79,70,229,0.22);
+        }
+
+        .logout-btn {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .logout-btn:hover {
+            color: white;
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            margin-top: 27px;
+            padding: 18px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1050px) {
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .identity-card {
+                max-width: 500px;
+            }
+        }
+
+        @media(max-width: 900px) {
+
+            .feature-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 760px) {
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width: 480px) {
+
+            .feature-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🎓
+        </div>
+
+        <div class="brand-text">
+            <h2>Smart Campus</h2>
+            <span>Student Portal</span>
+        </div>
+
+    </div>
+
+
+    <div class="menu-label">
+        MAIN MENU
+    </div>
+
+
+    <a href="/dashboard">
+        🏠 Dashboard
+    </a>
+
+    <a href="/timetable">
+        📅 Timetable
+    </a>
+
+    <a href="/notices">
+        📢 Notices
+    </a>
+
+    <a href="/courses">
+        📚 Courses
+    </a>
+
+    <a href="/attendance">
+        📊 My Attendance
+    </a>
+
+    <a href="/assignments">
+        📝 My Assignments
+    </a>
+
+    <a href="/results">
+        🎓 My Results
+    </a>
+
+    <a href="/chatbot">
+        🤖 AI Assistant
+    </a>
+
+    <a href="/profile" class="active">
+        👤 Profile
+    </a>
+
+    <a href="/logout" class="logout-link">
+        🚪 Logout
+    </a>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                👤 DIGITAL STUDENT IDENTITY
+            </div>
+
+            <h1>
+                Student Profile
+            </h1>
+
+            <p>
+                Manage your personal identity, academic account
+                and profile photo from one secure student space.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PROFILE ================= -->
+
+    <div class="profile-layout">
+
+
+        <!-- LEFT PROFILE CARD -->
+
+        <div class="identity-card">
+
+            <div class="identity-label">
+                SMART CAMPUS STUDENT
+            </div>
+
+
+            <!-- PROFILE PHOTO -->
+
+            <div class="photo-ring">
+
+                {% if student[3] %}
+
+                    <img
+                        src="{{ url_for('static', filename=student[3]) }}"
+                        alt="Student Profile Photo"
+                        class="student-photo"
+                        id="profilePreview"
+                    >
+
+                {% else %}
+
+                    <div
+                        class="default-avatar"
+                        id="defaultAvatar"
+                    >
+                        👤
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- STUDENT NAME -->
+
+            <div class="student-name">
+                {{ student[1] }}
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="student-email">
+                {{ student[2] }}
+            </div>
+
+
+            <!-- BADGES -->
+
+            <div class="student-badges">
+
+                <span class="badge course-badge">
+                    🎓 MCA Student
+                </span>
+
+                <span class="badge active-badge">
+                    ● Active
+                </span>
+
+            </div>
+
+
+            <!-- PHOTO UPLOAD -->
+
+            <form
+                action="/upload-profile-photo"
+                method="POST"
+                enctype="multipart/form-data"
+                class="photo-form"
+            >
+
+                <div class="upload-title">
+                    UPDATE PROFILE PHOTO
+                </div>
+
+
+                <input
+                    type="file"
+                    name="profile_photo"
+                    id="profilePhoto"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    required
+                    onchange="previewPhoto()"
+                >
+
+
+                <label
+                    for="profilePhoto"
+                    class="choose-btn"
+                >
+                    📷 Choose New Photo
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="upload-btn"
+                >
+                    ⬆ Save Profile Photo
+                </button>
+
+
+                <div
+                    class="selected-file"
+                    id="selectedFile"
+                >
+                    No photo selected
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= RIGHT DETAILS ================= -->
+
+        <div class="details-card">
+
+
+            <!-- DETAILS HEADER -->
+
+            <div class="details-header">
+
+                <div class="details-title">
+
+                    <div class="details-icon">
+                        🪪
+                    </div>
+
+                    <div>
+                        <h2>
+                            Profile Information
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="verified-badge">
+                    ✅ Verified Student
+                </div>
+
+            </div>
+
+
+            <!-- ================= INFORMATION ================= -->
+
+            <div class="info-grid">
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        🆔
+                    </div>
+
+                    <div class="info-label">
+                        STUDENT ID
+                    </div>
+
+                    <div class="info-value">
+                        {{ student[0] }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        👤
+                    </div>
+
+                    <div class="info-label">
+                        FULL NAME
+                    </div>
+
+                    <div class="info-value">
+                        {{ student[1] }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        ✉️
+                    </div>
+
+                    <div class="info-label">
+                        EMAIL ADDRESS
+                    </div>
+
+                    <div class="info-value">
+                        {{ student[2] }}
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        🎓
+                    </div>
+
+                    <div class="info-label">
+                        COURSE
+                    </div>
+
+                    <div class="info-value">
+                        MCA
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        🧑‍🎓
+                    </div>
+
+                    <div class="info-label">
+                        ACCOUNT TYPE
+                    </div>
+
+                    <div class="info-value">
+                        Student
+                    </div>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        🟢
+                    </div>
+
+                    <div class="info-label">
+                        ACCOUNT STATUS
+                    </div>
+
+                    <div class="info-value">
+                        Active
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= STATUS ================= -->
+
+            <div class="account-status">
+
+                <h3>
+                    ✅ Your Smart Campus Account is Active
+                </h3>
+
+                <p>
+                    Your student profile is connected with attendance,
+                    timetable, assignments, examination results,
+                    courses, notices and AI Campus Assistant services.
+                </p>
+
+            </div>
+
+
+            <!-- ================= CLICKABLE SERVICES ================= -->
+
+            <div class="services-heading">
+                ⚡ Quick Academic Access
+            </div>
+
+
+            <div class="feature-strip">
+
+
+                <a
+                    href="/attendance"
+                    class="feature-box"
+                >
+
+                    <div class="icon">
+                        📊
+                    </div>
+
+                    <span>
+                        Attendance
+                    </span>
+
+                    <small>
+                        View Records
+                    </small>
+
+                </a>
+
+
+                <a
+                    href="/assignments"
+                    class="feature-box"
+                >
+
+                    <div class="icon">
+                        📝
+                    </div>
+
+                    <span>
+                        Assignments
+                    </span>
+
+                    <small>
+                        View Tasks
+                    </small>
+
+                </a>
+
+
+                <a
+                    href="/results"
+                    class="feature-box"
+                >
+
+                    <div class="icon">
+                        🎓
+                    </div>
+
+                    <span>
+                        Results
+                    </span>
+
+                    <small>
+                        Check Marks
+                    </small>
+
+                </a>
+
+
+                <a
+                    href="/chatbot"
+                    class="feature-box"
+                >
+
+                    <div class="icon">
+                        🤖
+                    </div>
+
+                    <span>
+                        AI Assistant
+                    </span>
+
+                    <small>
+                        Ask AI
+                    </small>
+
+                </a>
+
+
+            </div>
+
+
+            <!-- ================= BUTTONS ================= -->
+
+            <div class="actions">
+
+                <a
+                    href="/dashboard"
+                    class="action-btn dashboard-btn"
+                >
+                    🏠 Back to Dashboard
+                </a>
+
+
+                <a
+                    href="/logout"
+                    class="action-btn logout-btn"
+                >
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+        AI Smart Campus Assistant • Digital Student Identity
+    </div>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    function previewPhoto() {
+
+        const input =
+            document.getElementById("profilePhoto");
+
+        const selectedFile =
+            document.getElementById("selectedFile");
+
+
+        if (input.files && input.files.length > 0) {
+
+            const file = input.files[0];
+
+
+            selectedFile.textContent =
+                "Selected: " + file.name;
+
+
+            const reader = new FileReader();
+
+
+            reader.onload = function(event) {
+
+                const photoRing =
+                    document.querySelector(".photo-ring");
+
+
+                photoRing.innerHTML = `
+                    <img
+                        src="${event.target.result}"
+                        class="student-photo"
+                        id="profilePreview"
+                        alt="Student Profile Preview"
+                    >
+                `;
+
+            };
+
+
+            reader.readAsDataURL(file);
+
+        }
+
+        else {
+
+            selectedFile.textContent =
+                "No photo selected";
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

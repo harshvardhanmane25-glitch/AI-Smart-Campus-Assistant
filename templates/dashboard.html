@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #172033;
+
+            background:
+                radial-gradient(circle at 90% 5%, rgba(124, 58, 237, 0.12), transparent 25%),
+                radial-gradient(circle at 10% 90%, rgba(37, 99, 235, 0.10), transparent 30%),
+                #f5f7fb;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 260px;
+            height: 100vh;
+
+            padding: 28px 18px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #0b1120 0%,
+                    #111827 55%,
+                    #0f172a 100%
+                );
+
+            color: white;
+            overflow-y: auto;
+
+            box-shadow:
+                10px 0 35px
+                rgba(15, 23, 42, 0.10);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 8px 28px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            margin-bottom: 24px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            font-size: 22px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(79, 70, 229, 0.35);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            display: block;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .menu-label {
+            margin: 0 12px 10px;
+
+            color: #64748b;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 14px;
+
+            margin-bottom: 6px;
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            transform: translateX(4px);
+        }
+
+        .sidebar .active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 24px
+                rgba(79, 70, 229, 0.25);
+        }
+
+        .sidebar .logout-link {
+            margin-top: 18px;
+
+            color: #fecaca;
+
+            background:
+                rgba(220, 38, 38, 0.10);
+        }
+
+        .sidebar .logout-link:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+
+            padding: 34px 38px;
+
+            border-radius: 26px;
+
+            margin-bottom: 24px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    125deg,
+                    #312e81 0%,
+                    #4f46e5 38%,
+                    #7c3aed 100%
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(79,70,229,0.20);
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            border-radius: 50%;
+
+            top: -140px;
+            right: -80px;
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 170px;
+            height: 170px;
+
+            border-radius: 50%;
+
+            right: 160px;
+            bottom: -110px;
+
+            background:
+                rgba(255,255,255,0.06);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            margin-bottom: 14px;
+
+            border-radius: 30px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 0.6px;
+
+            background:
+                rgba(255,255,255,0.14);
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #ddd6fe;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            position: relative;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,0.94);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.8);
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+
+            transition: 0.25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 18px 40px
+                rgba(15,23,42,0.10);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-title {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            font-size: 20px;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+        }
+
+        .icon-purple {
+            background: #ede9fe;
+        }
+
+        .icon-pink {
+            background: #fce7f3;
+        }
+
+        .stat-number {
+            margin-top: 13px;
+
+            font-size: 34px;
+            font-weight: 800;
+
+            color: #111827;
+        }
+
+        .stat-text {
+            margin-top: 5px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        /* ================= SECTION ================= */
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+        }
+
+        .section-head h2 {
+            font-size: 20px;
+        }
+
+        .section-label {
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            color: #4f46e5;
+
+            background: #eef2ff;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ================= SMART ALERTS ================= */
+
+        .alerts-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap: 18px;
+        }
+
+        .alert-card {
+            position: relative;
+
+            min-height: 185px;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+
+            transition: .25s;
+        }
+
+        .alert-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .alert-card h3 {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .alert-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 7px;
+        }
+
+        .alert-card a {
+            display: inline-block;
+
+            margin-top: 5px;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            color: inherit;
+        }
+
+        .alert-info {
+            background:
+                linear-gradient(
+                    135deg,
+                    #eff6ff,
+                    #dbeafe
+                );
+
+            color: #1e3a8a;
+
+            border:
+                1px solid #bfdbfe;
+        }
+
+        .alert-warning {
+            background:
+                linear-gradient(
+                    135deg,
+                    #fffbeb,
+                    #fef3c7
+                );
+
+            color: #92400e;
+
+            border:
+                1px solid #fde68a;
+        }
+
+        .alert-success {
+            background:
+                linear-gradient(
+                    135deg,
+                    #ecfdf5,
+                    #dcfce7
+                );
+
+            color: #166534;
+
+            border:
+                1px solid #bbf7d0;
+        }
+
+        .alert-danger {
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff1f2,
+                    #fee2e2
+                );
+
+            color: #991b1b;
+
+            border:
+                1px solid #fecaca;
+        }
+
+        /* ================= TODAY CLASSES ================= */
+
+        .today-card {
+            padding: 24px;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,0.96);
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+        }
+
+        .today-class {
+            display: grid;
+
+            grid-template-columns:
+                145px 1fr 150px;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 16px;
+
+            margin-bottom: 10px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #f8fafc,
+                    #f5f3ff
+                );
+
+            border:
+                1px solid #eef2f7;
+        }
+
+        .today-class:last-child {
+            margin-bottom: 0;
+        }
+
+        .class-time {
+            color: #4f46e5;
+            font-weight: 800;
+        }
+
+        .class-subject {
+            font-weight: 700;
+        }
+
+        .class-room {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .no-class {
+            padding: 42px 20px;
+
+            text-align: center;
+
+            color: #64748b;
+        }
+
+        .no-class .emoji {
+            display: block;
+
+            font-size: 34px;
+
+            margin-bottom: 8px;
+        }
+
+        /* ================= QUICK ACCESS ================= */
+
+        .quick-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+        }
+
+        .quick-card {
+            position: relative;
+
+            min-height: 145px;
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            text-decoration: none;
+
+            color: #111827;
+
+            background:
+                rgba(255,255,255,0.96);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 8px 25px
+                rgba(15,23,42,0.05);
+
+            transition: .25s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-6px);
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 16px 35px
+                rgba(79,70,229,0.10);
+        }
+
+        .quick-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 14px;
+
+            border-radius: 13px;
+
+            font-size: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+        }
+
+        .quick-card h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .quick-card p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .dashboard-footer {
+            margin-top: 30px;
+
+            padding: 18px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1100px) {
+
+            .stats-grid,
+            .alerts-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .quick-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+        }
+
+        @media(max-width: 800px) {
+
+            .sidebar {
+                position: static;
+
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .stats-grid,
+            .alerts-grid,
+            .quick-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .today-class {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 27px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🎓
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Smart Campus
+            </h2>
+
+            <span>
+                Student Portal
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-label">
+        MAIN MENU
+    </div>
+
+
+    <a href="/dashboard" class="active">
+        🏠 Dashboard
+    </a>
+
+    <a href="/timetable">
+        📅 Timetable
+    </a>
+
+    <a href="/notices">
+        📢 Notices
+    </a>
+
+    <a href="/courses">
+        📚 Courses
+    </a>
+
+    <a href="/attendance">
+        📊 My Attendance
+    </a>
+
+    <a href="/assignments">
+        📝 My Assignments
+    </a>
+
+    <a href="/results">
+        🎓 My Results
+    </a>
+
+    <a href="/chatbot">
+        🤖 AI Assistant
+    </a>
+
+    <a href="/profile">
+        👤 Profile
+    </a>
+
+    <a href="/logout" class="logout-link">
+        🚪 Logout
+    </a>
+
+</div>
+
+
+
+<!-- MAIN -->
+<div class="main">
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ✨ AI SMART CAMPUS • STUDENT PORTAL
+            </div>
+
+            <h1>
+                Welcome, {{ student_name }} 👋
+            </h1>
+
+            <p>
+                Here's your academic overview, smart alerts,
+                today's schedule and quick campus access.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- STATS -->
+    <section class="section">
+
+        <div class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-header">
+
+                    <div class="stat-title">
+                        TOTAL COURSES
+                    </div>
+
+                    <div class="stat-icon icon-blue">
+                        📚
+                    </div>
+
+                </div>
+
+                <div class="stat-number">
+                    {{ total_courses }}
+                </div>
+
+                <div class="stat-text">
+                    Active academic subjects
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-header">
+
+                    <div class="stat-title">
+                        TOTAL NOTICES
+                    </div>
+
+                    <div class="stat-icon icon-pink">
+                        📢
+                    </div>
+
+                </div>
+
+                <div class="stat-number">
+                    {{ total_notices }}
+                </div>
+
+                <div class="stat-text">
+                    Campus announcements
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-header">
+
+                    <div class="stat-title">
+                        TOTAL CLASSES
+                    </div>
+
+                    <div class="stat-icon icon-purple">
+                        📅
+                    </div>
+
+                </div>
+
+                <div class="stat-number">
+                    {{ total_classes }}
+                </div>
+
+                <div class="stat-text">
+                    Scheduled weekly classes
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SMART ALERTS -->
+    <section class="section">
+
+        <div class="section-head">
+
+            <h2>
+                ✨ Smart Insights
+            </h2>
+
+            <div class="section-label">
+                LIVE ACADEMIC OVERVIEW
+            </div>
+
+        </div>
+
+
+        <div class="alerts-grid">
+
+
+            <!-- ATTENDANCE -->
+            {% if attendance_percentage is not none %}
+
+                {% if attendance_percentage < 75 %}
+
+                <div class="alert-card alert-danger">
+
+                    <h3>
+                        ⚠️ Attendance Alert
+                    </h3>
+
+                    <p>
+                        Your current attendance is
+                        <strong>
+                            {{ attendance_percentage }}%
+                        </strong>
+                    </p>
+
+                    <p>
+                        Attendance is below 75%.
+                        Try to attend upcoming classes regularly.
+                    </p>
+
+                    <a href="/attendance">
+                        View Attendance →
+                    </a>
+
+                </div>
+
+                {% else %}
+
+                <div class="alert-card alert-success">
+
+                    <h3>
+                        ✅ Attendance Excellent
+                    </h3>
+
+                    <p>
+                        Current attendance:
+                        <strong>
+                            {{ attendance_percentage }}%
+                        </strong>
+                    </p>
+
+                    <p>
+                        Great work. Keep maintaining
+                        your academic consistency.
+                    </p>
+
+                    <a href="/attendance">
+                        View Details →
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+            {% else %}
+
+            <div class="alert-card alert-info">
+
+                <h3>
+                    📊 Attendance Status
+                </h3>
+
+                <p>
+                    No attendance records are
+                    available for your account yet.
+                </p>
+
+                <p>
+                    Attendance will appear here after
+                    your administrator updates it.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- ASSIGNMENT -->
+            {% if upcoming_assignment %}
+
+            <div class="alert-card alert-warning">
+
+                <h3>
+                    📝 Next Assignment
+                </h3>
+
+                <p>
+                    <strong>
+                        {{ upcoming_assignment.title }}
+                    </strong>
+                </p>
+
+                <p>
+                    Subject:
+                    {{ upcoming_assignment.subject }}
+                </p>
+
+                <p>
+                    Due:
+                    {{ upcoming_assignment.due_date }}
+                </p>
+
+
+                {% if upcoming_assignment.days_left == 0 %}
+
+                    <p>
+                        <strong>
+                            🚨 Due Today!
+                        </strong>
+                    </p>
+
+                {% elif upcoming_assignment.days_left == 1 %}
+
+                    <p>
+                        <strong>
+                            ⚠️ Only 1 day left!
+                        </strong>
+                    </p>
+
+                {% else %}
+
+                    <p>
+                        <strong>
+                            ⏳ {{ upcoming_assignment.days_left }}
+                            days remaining
+                        </strong>
+                    </p>
+
+                {% endif %}
+
+
+                <a href="/assignments">
+                    View Assignment →
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <div class="alert-card alert-success">
+
+                <h3>
+                    📝 Assignments
+                </h3>
+
+                <p>
+                    ✅ You currently have no upcoming
+                    assignment deadlines.
+                </p>
+
+                <a href="/assignments">
+                    View Assignments →
+                </a>
+
+            </div>
+
+            {% endif %}
+
+
+
+            <!-- NOTICE -->
+            {% if latest_notice %}
+
+            <div class="alert-card alert-info">
+
+                <h3>
+                    📢 Latest Campus Notice
+                </h3>
+
+                <p>
+                    {{ latest_notice }}
+                </p>
+
+                <a href="/notices">
+                    View All Notices →
+                </a>
+
+            </div>
+
+            {% else %}
+
+            <div class="alert-card alert-info">
+
+                <h3>
+                    📢 Campus Notices
+                </h3>
+
+                <p>
+                    There are currently no notices available.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- TODAY -->
+    <section class="section">
+
+        <div class="section-head">
+
+            <h2>
+                📅 Today's Schedule
+            </h2>
+
+            <div class="section-label">
+                {{ today }}
+            </div>
+
+        </div>
+
+
+        <div class="today-card">
+
+            {% if today_classes %}
+
+                {% for item in today_classes %}
+
+                <div class="today-class">
+
+                    <div class="class-time">
+                        {{ item.time }}
+                    </div>
+
+                    <div class="class-subject">
+                        {{ item.subject }}
+                    </div>
+
+                    <div class="class-room">
+                        📍 {{ item.room }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+
+            <div class="no-class">
+
+                <span class="emoji">
+                    🎉
+                </span>
+
+                No classes scheduled for today.
+                Enjoy your free time!
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- QUICK ACCESS -->
+    <section class="section">
+
+        <div class="section-head">
+
+            <h2>
+                ⚡ Quick Access
+            </h2>
+
+            <div class="section-label">
+                CAMPUS TOOLS
+            </div>
+
+        </div>
+
+
+        <div class="quick-grid">
+
+
+            <a href="/timetable" class="quick-card">
+
+                <div class="quick-icon">
+                    📅
+                </div>
+
+                <h3>
+                    Weekly Timetable
+                </h3>
+
+                <p>
+                    Check your complete class
+                    schedule and room details.
+                </p>
+
+            </a>
+
+
+            <a href="/notices" class="quick-card">
+
+                <div class="quick-icon">
+                    📢
+                </div>
+
+                <h3>
+                    College Notices
+                </h3>
+
+                <p>
+                    Stay updated with latest
+                    campus announcements.
+                </p>
+
+            </a>
+
+
+            <a href="/courses" class="quick-card">
+
+                <div class="quick-icon">
+                    📚
+                </div>
+
+                <h3>
+                    My Courses
+                </h3>
+
+                <p>
+                    Explore all available
+                    academic subjects.
+                </p>
+
+            </a>
+
+
+            <a href="/attendance" class="quick-card">
+
+                <div class="quick-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Attendance
+                </h3>
+
+                <p>
+                    Track attendance records
+                    and overall percentage.
+                </p>
+
+            </a>
+
+
+            <a href="/assignments" class="quick-card">
+
+                <div class="quick-icon">
+                    📝
+                </div>
+
+                <h3>
+                    Assignments
+                </h3>
+
+                <p>
+                    Review tasks and
+                    upcoming deadlines.
+                </p>
+
+            </a>
+
+
+            <a href="/results" class="quick-card">
+
+                <div class="quick-icon">
+                    🎓
+                </div>
+
+                <h3>
+                    My Results
+                </h3>
+
+                <p>
+                    View exam marks
+                    and academic performance.
+                </p>
+
+            </a>
+
+
+            <a href="/chatbot" class="quick-card">
+
+                <div class="quick-icon">
+                    🤖
+                </div>
+
+                <h3>
+                    AI Campus Assistant
+                </h3>
+
+                <p>
+                    Ask campus-related questions
+                    and receive instant answers.
+                </p>
+
+            </a>
+
+
+            <a href="/profile" class="quick-card">
+
+                <div class="quick-icon">
+                    👤
+                </div>
+
+                <h3>
+                    My Profile
+                </h3>
+
+                <p>
+                    Manage your personal
+                    student account information.
+                </p>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+    <div class="dashboard-footer">
+        AI Smart Campus Assistant • Student Dashboard
+    </div>
+
+
+</div>
+
+<script>
+    // ================= LIVE NOTIFICATION SYSTEM =================
+
+    const todayClasses = JSON.parse(`{{ today_classes | tojson }}`);
+    const upcomingAssignment = JSON.parse(`{{ upcoming_assignment | tojson }}`);
+
+    function convertToMinutes(timeText) {
+        const match = timeText.match(/(\d+):(\d+)\s*(AM|PM)/i);
+
+        if (!match) return null;
+
+        let hour = parseInt(match[1]);
+        const minute = parseInt(match[2]);
+        const period = match[3].toUpperCase();
+
+        if (period === "PM" && hour !== 12) {
+            hour += 12;
+        }
+
+        if (period === "AM" && hour === 12) {
+            hour = 0;
+        }
+
+        return hour * 60 + minute;
+    }
+
+    function parseTimeRange(timeRange) {
+        const parts = timeRange.split(" - ");
+
+        if (parts.length !== 2) return null;
+
+        return {
+            start: convertToMinutes(parts[0].trim()),
+            end: convertToMinutes(parts[1].trim())
+        };
+    }
+
+    function showNotification(title, message) {
+        if (
+            "Notification" in window &&
+            Notification.permission === "granted"
+        ) {
+            new Notification(title, {
+                body: message
+            });
+        }
+    }
+
+    function notificationAlreadyShown(key) {
+        return localStorage.getItem(key) === "shown";
+    }
+
+    function markNotificationShown(key) {
+        localStorage.setItem(key, "shown");
+    }
+
+    function checkLecture() {
+        const now = new Date();
+
+        const currentMinutes =
+            now.getHours() * 60 + now.getMinutes();
+
+        const todayKey = now.toISOString().split("T")[0];
+
+        for (const item of todayClasses) {
+            const range = parseTimeRange(item.time);
+
+            if (!range) continue;
+
+            const currentLectureKey =
+                `current_${todayKey}_${item.subject}_${item.time}`;
+
+            const upcomingLectureKey =
+                `upcoming_${todayKey}_${item.subject}_${item.time}`;
+
+            if (
+                currentMinutes >= range.start &&
+                currentMinutes < range.end
+            ) {
+                if (!notificationAlreadyShown(currentLectureKey)) {
+                    showNotification(
+                        "🔔 Current Lecture",
+                        `Abhi ${item.subject} ka lecture chal raha hai. Time: ${item.time}. Room: ${item.room}`
+                    );
+
+                    markNotificationShown(currentLectureKey);
+                }
+
+                return;
+            }
+
+            const minutesLeft = range.start - currentMinutes;
+
+            if (
+                minutesLeft > 0 &&
+                minutesLeft <= 10
+            ) {
+                if (!notificationAlreadyShown(upcomingLectureKey)) {
+                    showNotification(
+                        "⏰ Upcoming Lecture",
+                        `${minutesLeft} minute baad ${item.subject} ka lecture hai. Time: ${item.time}. Room: ${item.room}`
+                    );
+
+                    markNotificationShown(upcomingLectureKey);
+                }
+
+                return;
+            }
+        }
+    }
+
+    function checkAssignmentNotification() {
+        if (!upcomingAssignment) return;
+
+        const title = upcomingAssignment.title;
+        const subject = upcomingAssignment.subject;
+        const dueDate = upcomingAssignment.due_date;
+        const daysLeft = upcomingAssignment.days_left;
+
+        const todayKey = new Date().toISOString().split("T")[0];
+
+        const assignmentKey =
+            `assignment_${todayKey}_${subject}_${title}_${dueDate}`;
+
+        if (notificationAlreadyShown(assignmentKey)) {
+            return;
+        }
+
+        let notificationTitle = "";
+        let notificationMessage = "";
+
+        if (daysLeft === 0) {
+            notificationTitle = "🚨 Assignment Due Today";
+            notificationMessage =
+                `${subject} ka assignment "${title}" aaj submit karna hai. Due: ${dueDate}`;
+        }
+
+        else if (daysLeft === 1) {
+            notificationTitle = "⚠️ Assignment Due Tomorrow";
+            notificationMessage =
+                `${subject} ka assignment "${title}" submit karne ke liye sirf 1 day left hai. Due: ${dueDate}`;
+        }
+
+        else {
+            notificationTitle = "📝 Assignment Reminder";
+            notificationMessage =
+                `${subject} ka assignment "${title}" submit karne ke liye ${daysLeft} days remaining. Due: ${dueDate}`;
+        }
+
+        showNotification(
+            notificationTitle,
+            notificationMessage
+        );
+
+        markNotificationShown(assignmentKey);
+    }
+
+    function startNotificationSystem() {
+        if (!("Notification" in window)) {
+            console.log("Browser notifications supported nahi hain.");
+            return;
+        }
+
+        if (Notification.permission === "default") {
+            Notification.requestPermission().then(function(permission) {
+                if (permission === "granted") {
+                    checkLecture();
+                    checkAssignmentNotification();
+                }
+            });
+        }
+
+        else if (Notification.permission === "granted") {
+            checkLecture();
+            checkAssignmentNotification();
+        }
+    }
+
+    startNotificationSystem();
+    setInterval(checkLecture, 60000);
+
+</script>
+
+</body>
+
+</html>

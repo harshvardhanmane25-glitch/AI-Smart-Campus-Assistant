@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Assignments | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #172033;
+
+            background:
+                radial-gradient(circle at top right, rgba(124,58,237,0.13), transparent 28%),
+                radial-gradient(circle at bottom left, rgba(37,99,235,0.10), transparent 30%),
+                #f5f7fb;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 270px;
+            height: 100vh;
+            padding: 28px 18px;
+            color: white;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #07101f,
+                    #111827,
+                    #0f172a
+                );
+
+            box-shadow:
+                10px 0 35px rgba(15,23,42,0.12);
+
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 8px 28px;
+            margin-bottom: 24px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            font-size: 23px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px rgba(79,70,229,0.35);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .menu-label {
+            margin: 0 12px 10px;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 14px;
+            margin-bottom: 6px;
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            background: rgba(255,255,255,0.07);
+            transform: translateX(4px);
+        }
+
+        .sidebar .active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 24px rgba(79,70,229,0.25);
+        }
+
+        .sidebar .student-site {
+            margin-top: 18px;
+            color: #bfdbfe;
+            background: rgba(37,99,235,0.10);
+        }
+
+        .sidebar .student-site:hover {
+            color: white;
+            background: #2563eb;
+        }
+
+        .sidebar .logout-link {
+            margin-top: 8px;
+            color: #fecaca;
+            background: rgba(220,38,38,0.10);
+        }
+
+        .sidebar .logout-link:hover {
+            color: white;
+            background: #dc2626;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 270px;
+            padding: 30px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+
+            padding: 35px 38px;
+            margin-bottom: 24px;
+
+            border-radius: 26px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    125deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 20px 50px rgba(79,70,229,0.20);
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 280px;
+            height: 280px;
+
+            top: -140px;
+            right: -80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            bottom: -100px;
+            right: 170px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.07);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+
+            padding: 7px 13px;
+            margin-bottom: 13px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.14);
+
+            font-size: 11px;
+            font-weight: bold;
+
+            letter-spacing: 0.7px;
+        }
+
+        .hero h1 {
+            font-size: 31px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            max-width: 720px;
+
+            color: #ddd6fe;
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            padding: 20px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255,255,255,0.97);
+
+            border: 1px solid #eef2f7;
+
+            box-shadow:
+                0 10px 30px rgba(15,23,42,0.06);
+
+            transition: .25s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 16px 36px rgba(79,70,229,0.10);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .stat-title {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            font-size: 18px;
+        }
+
+        .blue-icon {
+            background: #dbeafe;
+        }
+
+        .purple-icon {
+            background: #ede9fe;
+        }
+
+        .orange-icon {
+            background: #fef3c7;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        /* ================= FORM CARD ================= */
+
+        .form-card {
+            padding: 26px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255,255,255,0.97);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 12px 35px rgba(15,23,42,0.07);
+
+            margin-bottom: 26px;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .form-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fef3c7,
+                    #ede9fe
+                );
+
+            font-size: 21px;
+        }
+
+        .form-header h2 {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .form-header p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 15px;
+        }
+
+        .field-group {
+            min-width: 0;
+        }
+
+        .field-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 7px;
+
+            color: #475569;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 0.6px;
+        }
+
+        .form-control {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #dbe2ea;
+            border-radius: 12px;
+
+            outline: none;
+
+            background: #f8fafc;
+            color: #1e293b;
+
+            font-size: 13px;
+
+            transition: .2s;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-control:focus {
+            background: white;
+            border-color: #818cf8;
+
+            box-shadow:
+                0 0 0 4px rgba(99,102,241,0.08);
+        }
+
+        .save-btn {
+            width: 100%;
+
+            margin-top: 16px;
+
+            border: none;
+
+            padding: 13px 18px;
+
+            border-radius: 12px;
+
+            color: white;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 9px 22px rgba(79,70,229,0.22);
+
+            transition: .2s;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 12px 28px rgba(79,70,229,0.28);
+        }
+
+        /* ================= RECORDS CARD ================= */
+
+        .records-card {
+            padding: 26px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255,255,255,0.97);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 12px 35px rgba(15,23,42,0.07);
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+        }
+
+        .section-head h2 {
+            font-size: 20px;
+        }
+
+        .record-count {
+            padding: 7px 11px;
+
+            border-radius: 30px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background:
+                linear-gradient(
+                    90deg,
+                    #eef2ff,
+                    #f5f3ff
+                );
+        }
+
+        th {
+            padding: 14px 15px;
+
+            text-align: left;
+
+            color: #475569;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            border-bottom:
+                1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 15px;
+
+            color: #334155;
+
+            font-size: 12px;
+
+            border-bottom:
+                1px solid #eef2f7;
+        }
+
+        tbody tr {
+            transition: .2s;
+        }
+
+        tbody tr:hover {
+            background: #fafaff;
+        }
+
+        .title-text {
+            font-weight: 800;
+            color: #1e293b;
+        }
+
+        .subject-badge {
+            display: inline-block;
+
+            padding: 7px 10px;
+
+            border-radius: 9px;
+
+            background: #eef2ff;
+            color: #4338ca;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .description-text {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .date-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            padding: 7px 10px;
+
+            border-radius: 9px;
+
+            background: #fff7ed;
+            color: #9a3412;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            padding: 8px 10px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            color: #b91c1c;
+            background: #fee2e2;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            transition: .2s;
+        }
+
+        .delete-btn:hover {
+            color: white;
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* ================= EMPTY STATE ================= */
+
+        .empty-state {
+            padding: 60px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 14px;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+
+            font-size: 29px;
+        }
+
+        .empty-state h3 {
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            font-size: 12px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            margin-top: 28px;
+            padding: 18px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 950px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 760px) {
+
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-group.full {
+                grid-column: auto;
+            }
+
+            .section-head {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            👨‍💻
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Admin Control
+            </h2>
+
+            <span>
+                Smart Campus
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-label">
+        ADMIN MENU
+    </div>
+
+
+    <a href="/admin">
+        🏠 Dashboard
+    </a>
+
+    <a href="/admin/notices">
+        📢 Manage Notices
+    </a>
+
+    <a href="/admin/courses">
+        📚 Manage Courses
+    </a>
+
+    <a href="/admin/timetable">
+        📅 Manage Timetable
+    </a>
+
+    <a href="/admin/attendance">
+        📊 Manage Attendance
+    </a>
+
+    <a
+        href="/admin/assignments"
+        class="active"
+    >
+        📝 Manage Assignments
+    </a>
+
+    <a href="/admin/results">
+        🎓 Manage Results
+    </a>
+
+    <a
+        href="/dashboard"
+        class="student-site"
+    >
+        🌐 Student Website
+    </a>
+
+    <a
+        href="/admin/logout"
+        class="logout-link"
+    >
+        🚪 Admin Logout
+    </a>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                📝 ADMIN ASSIGNMENT CONTROL CENTER
+            </div>
+
+            <h1>
+                Manage Assignments
+            </h1>
+
+            <p>
+                Create, review and manage student assignments,
+                subject tasks and academic deadlines from one
+                centralized administrator workspace.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= STATS ================= -->
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-title">
+                    TOTAL ASSIGNMENTS
+                </div>
+
+                <div class="stat-icon blue-icon">
+                    📝
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ assignments|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-title">
+                    AVAILABLE COURSES
+                </div>
+
+                <div class="stat-icon purple-icon">
+                    📚
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                {{ courses|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-top">
+
+                <div class="stat-title">
+                    SYSTEM STATUS
+                </div>
+
+                <div class="stat-icon orange-icon">
+                    ⚡
+                </div>
+
+            </div>
+
+            <div class="stat-number">
+                Active
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ================= ADD ASSIGNMENT ================= -->
+
+    <div class="form-card">
+
+
+        <div class="form-header">
+
+            <div class="form-icon">
+                ✍️
+            </div>
+
+            <div>
+
+                <h2>
+                    Create New Assignment
+                </h2>
+
+                <p>
+                    Add a new academic task with a subject and due date.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="/admin/assignments"
+        >
+
+
+            <div class="form-grid">
+
+
+                <!-- TITLE -->
+
+                <div class="field-group">
+
+                    <label
+                        for="title"
+                        class="input-label"
+                    >
+                        ASSIGNMENT TITLE
+                    </label>
+
+                    <input
+                        type="text"
+                        name="title"
+                        id="title"
+                        class="form-control"
+                        placeholder="Example: Python Assignment 1"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="field-group">
+
+                    <label
+                        for="subject"
+                        class="input-label"
+                    >
+                        SUBJECT
+                    </label>
+
+                    <select
+                        name="subject"
+                        id="subject"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        {% for course in courses %}
+
+                            <option value="{{ course[0] }}">
+                                {{ course[0] }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="field-group full">
+
+                    <label
+                        for="description"
+                        class="input-label"
+                    >
+                        ASSIGNMENT DESCRIPTION
+                    </label>
+
+                    <textarea
+                        name="description"
+                        id="description"
+                        class="form-control"
+                        placeholder="Enter assignment details..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- DUE DATE -->
+
+                <div class="field-group full">
+
+                    <label
+                        for="due_date"
+                        class="input-label"
+                    >
+                        DUE DATE
+                    </label>
+
+                    <input
+                        type="date"
+                        name="due_date"
+                        id="due_date"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-btn"
+            >
+                ➕ Add Assignment
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+    <!-- ================= CURRENT ASSIGNMENTS ================= -->
+
+    <div class="records-card">
+
+
+        <div class="section-head">
+
+            <h2>
+                📋 Current Assignments
+            </h2>
+
+            <div class="record-count">
+                {{ assignments|length }} RECORDS
+            </div>
+
+        </div>
+
+
+        {% if assignments %}
+
+        <div class="table-wrap">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+                        <th>TITLE</th>
+                        <th>SUBJECT</th>
+                        <th>DESCRIPTION</th>
+                        <th>DUE DATE</th>
+                        <th>ACTION</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for assignment in assignments %}
+
+                    <tr>
+
+
+                        <td>
+
+                            <span class="title-text">
+                                {{ assignment[1] }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="subject-badge">
+                                {{ assignment[2] }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="description-text">
+                                {{ assignment[3] }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="date-badge">
+                                📅 {{ assignment[4] }}
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <a
+                                href="/admin/assignments/delete/{{ assignment[0] }}"
+                                class="delete-btn"
+                                onclick="return confirm('Are you sure you want to delete this assignment?');"
+                            >
+                                🗑 Delete
+                            </a>
+
+                        </td>
+
+
+                    </tr>
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📝
+            </div>
+
+            <h3>
+                No Assignments Available
+            </h3>
+
+            <p>
+                Create your first assignment using the form above.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <div class="footer">
+        AI Smart Campus Assistant • Admin Assignment Control Center
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

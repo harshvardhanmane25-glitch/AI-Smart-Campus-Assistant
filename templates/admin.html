@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | AI Smart Campus</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #172033;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(124, 58, 237, 0.14),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at bottom left,
+                    rgba(37, 99, 235, 0.10),
+                    transparent 30%
+                ),
+                #f5f7fb;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 270px;
+            height: 100vh;
+
+            padding: 28px 18px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #07101f,
+                    #111827,
+                    #0f172a
+                );
+
+            box-shadow:
+                10px 0 35px
+                rgba(15, 23, 42, 0.12);
+
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 0 8px 28px;
+            margin-bottom: 24px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.08);
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 15px;
+
+            font-size: 23px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px
+                rgba(79,70,229,0.35);
+        }
+
+        .brand-text h2 {
+            font-size: 19px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            display: block;
+            margin-top: 4px;
+
+            color: #94a3b8;
+
+            font-size: 11px;
+        }
+
+        .menu-label {
+            margin: 0 12px 10px;
+
+            color: #64748b;
+
+            font-size: 10px;
+            font-weight: bold;
+
+            letter-spacing: 1.6px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 12px 14px;
+            margin-bottom: 6px;
+
+            border-radius: 12px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+
+            background:
+                rgba(255,255,255,0.07);
+
+            transform: translateX(4px);
+        }
+
+        .sidebar .active {
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 24px
+                rgba(79,70,229,0.25);
+        }
+
+        .sidebar .student-site {
+            margin-top: 18px;
+
+            color: #bfdbfe;
+
+            background:
+                rgba(37,99,235,0.10);
+        }
+
+        .sidebar .student-site:hover {
+            color: white;
+            background: #2563eb;
+        }
+
+        .sidebar .logout-link {
+            margin-top: 8px;
+
+            color: #fecaca;
+
+            background:
+                rgba(220,38,38,0.10);
+        }
+
+        .sidebar .logout-link:hover {
+            color: white;
+            background: #dc2626;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 270px;
+            padding: 30px;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+
+            padding: 36px 40px;
+
+            border-radius: 27px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    125deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 20px 50px
+                rgba(79,70,229,0.22);
+
+            margin-bottom: 25px;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+            height: 300px;
+
+            right: -80px;
+            top: -160px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.10);
+        }
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 170px;
+            height: 170px;
+
+            right: 190px;
+            bottom: -115px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,0.07);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            margin-bottom: 14px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.14);
+
+            font-size: 11px;
+            font-weight: bold;
+
+            letter-spacing: 0.8px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 9px;
+        }
+
+        .hero p {
+            max-width: 720px;
+
+            color: #ddd6fe;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+        /* ================= OVERVIEW ================= */
+
+        .overview {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+
+            padding: 20px 23px;
+
+            border-radius: 19px;
+
+            background:
+                rgba(255,255,255,0.96);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+        }
+
+        .overview-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .overview-icon {
+            width: 49px;
+            height: 49px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            font-size: 21px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #ede9fe
+                );
+        }
+
+        .overview-text h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .overview-text p {
+            color: #64748b;
+
+            font-size: 13px;
+        }
+
+        .system-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 13px;
+
+            border-radius: 30px;
+
+            background: #dcfce7;
+            color: #166534;
+
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            box-shadow:
+                0 0 0 4px
+                rgba(34,197,94,0.12);
+        }
+
+        /* ================= SECTION HEADER ================= */
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 16px;
+        }
+
+        .section-head h2 {
+            font-size: 20px;
+        }
+
+        .section-label {
+            padding: 7px 11px;
+
+            border-radius: 30px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* ================= MANAGEMENT GRID ================= */
+
+        .management-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+
+        .manage-card {
+            position: relative;
+            overflow: hidden;
+
+            min-height: 245px;
+
+            padding: 24px;
+
+            border-radius: 22px;
+
+            background:
+                rgba(255,255,255,0.97);
+
+            border:
+                1px solid #eef2f7;
+
+            box-shadow:
+                0 10px 30px
+                rgba(15,23,42,0.06);
+
+            transition: 0.25s;
+        }
+
+        .manage-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 5px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #4f46e5,
+                    #7c3aed,
+                    #22d3ee
+                );
+        }
+
+        .manage-card:hover {
+            transform: translateY(-7px);
+
+            border-color: #c7d2fe;
+
+            box-shadow:
+                0 18px 42px
+                rgba(79,70,229,0.12);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+        }
+
+        .manage-icon {
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 17px;
+
+            font-size: 25px;
+
+            box-shadow:
+                inset 0 0 0 1px
+                rgba(255,255,255,0.5);
+        }
+
+        .notice-icon {
+            background: #fce7f3;
+        }
+
+        .course-icon {
+            background: #dcfce7;
+        }
+
+        .timetable-icon {
+            background: #dbeafe;
+        }
+
+        .attendance-icon {
+            background: #ede9fe;
+        }
+
+        .assignment-icon {
+            background: #fef3c7;
+        }
+
+        .result-icon {
+            background: #fee2e2;
+        }
+
+        .module-badge {
+            padding: 6px 9px;
+
+            border-radius: 20px;
+
+            background: #eef2ff;
+            color: #4f46e5;
+
+            font-size: 9px;
+            font-weight: bold;
+
+            letter-spacing: 0.5px;
+        }
+
+        .manage-card h3 {
+            font-size: 19px;
+
+            margin-bottom: 9px;
+
+            color: #1e293b;
+        }
+
+        .manage-card p {
+            min-height: 42px;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.65;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 10px;
+
+            margin-top: 23px;
+
+            padding-top: 17px;
+
+            border-top:
+                1px solid #eef2f7;
+        }
+
+        .admin-access {
+            color: #94a3b8;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .manage-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 10px 14px;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 8px 20px
+                rgba(79,70,229,0.20);
+
+            transition: 0.2s;
+        }
+
+        .manage-btn:hover {
+            transform: translateX(3px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(79,70,229,0.28);
+        }
+
+        /* ================= SECURITY STRIP ================= */
+
+        .security-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-top: 25px;
+
+            padding: 20px 22px;
+
+            border-radius: 17px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ecfdf5,
+                    #f0fdf4
+                );
+
+            border:
+                1px solid #bbf7d0;
+
+            color: #166534;
+        }
+
+        .security-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .security-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background: white;
+
+            font-size: 20px;
+        }
+
+        .security-box h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .security-box p {
+            font-size: 11px;
+        }
+
+        .admin-badge {
+            padding: 7px 11px;
+
+            border-radius: 30px;
+
+            background: #dcfce7;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .footer {
+            margin-top: 28px;
+
+            padding: 18px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 1150px) {
+
+            .management-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 760px) {
+
+            .sidebar {
+                position: static;
+
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 26px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .overview,
+            .security-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            ⚙️
+        </div>
+
+        <div class="brand-text">
+
+            <h2>
+                Admin Control
+            </h2>
+
+            <span>
+                Smart Campus
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="menu-label">
+        ADMIN MENU
+    </div>
+
+
+    <a
+        href="/admin"
+        class="active"
+    >
+        🏠 Dashboard
+    </a>
+
+
+    <a href="/admin/notices">
+        📢 Manage Notices
+    </a>
+
+
+    <a href="/admin/courses">
+        📚 Manage Courses
+    </a>
+
+
+    <a href="/admin/timetable">
+        📅 Manage Timetable
+    </a>
+
+
+    <a href="/admin/attendance">
+        📊 Manage Attendance
+    </a>
+
+
+    <a href="/admin/assignments">
+        📝 Manage Assignments
+    </a>
+
+
+    <a href="/admin/results">
+        🎓 Manage Results
+    </a>
+
+
+    <a
+        href="/dashboard"
+        class="student-site"
+    >
+        🌐 Student Website
+    </a>
+
+
+    <a
+        href="/admin/logout"
+        class="logout-link"
+    >
+        🚪 Admin Logout
+    </a>
+
+</div>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ⚡ AI SMART CAMPUS • ADMIN CONTROL CENTER
+            </div>
+
+            <h1>
+                Admin Dashboard
+            </h1>
+
+            <p>
+                Manage your campus academic system from one
+                centralized control panel. Update courses,
+                notices, timetable, attendance, assignments
+                and examination results.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- OVERVIEW -->
+
+    <div class="overview">
+
+        <div class="overview-left">
+
+            <div class="overview-icon">
+                🧭
+            </div>
+
+            <div class="overview-text">
+
+                <h3>
+                    Campus Management Overview
+                </h3>
+
+                <p>
+                    Select a module below to manage
+                    student academic information.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            System Online
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= MANAGEMENT ================= -->
+
+    <div class="section-head">
+
+        <h2>
+            🛠️ Management Modules
+        </h2>
+
+        <div class="section-label">
+            6 ADMIN TOOLS
+        </div>
+
+    </div>
+
+
+    <div class="management-grid">
+
+
+        <!-- NOTICES -->
+
+        <div class="manage-card">
+
+            <div class="card-top">
+
+                <div class="manage-icon notice-icon">
+                    📢
+                </div>
+
+                <div class="module-badge">
+                    COMMUNICATION
+                </div>
+
+            </div>
+
+
+            <h3>
+                College Notices
+            </h3>
+
+            <p>
+                Publish important announcements,
+                academic information and campus updates.
+            </p>
+
+
+            <div class="card-footer">
+
+                <span class="admin-access">
+                    🔐 Admin Access
+                </span>
+
+                <a
+                    href="/admin/notices"
+                    class="manage-btn"
+                >
+                    Manage →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- COURSES -->
+
+        <div class="manage-card">
+
+            <div class="card-top">
+
+                <div class="manage-icon course-icon">
+                    📚
+                </div>
+
+                <div class="module-badge">
+                    ACADEMICS
+                </div>
+
+            </div>
+
+
+            <h3>
+                Courses
+            </h3>
+
+            <p>
+                Add and manage MCA subjects
+                available to students.
+            </p>
+
+
+            <div class="card-footer">
+
+                <span class="admin-access">
+                    🔐 Admin Access
+                </span>
+
+                <a
+                    href="/admin/courses"
+                    class="manage-btn"
+                >
+                    Manage →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TIMETABLE -->
+
+        <div class="manage-card">
+
+            <div class="card-top">
+
+                <div class="manage-icon timetable-icon">
+                    📅
+                </div>
+
+                <div class="module-badge">
+                    SCHEDULE
+                </div>
+
+            </div>
+
+
+            <h3>
+                Timetable
+            </h3>
+
+            <p>
+                Manage class days, timings,
+                subjects and classroom locations.
+            </p>
+
+
+            <div class="card-footer">
+
+                <span class="admin-access">
+                    🔐 Admin Access
+                </span>
+
+                <a
+                    href="/admin/timetable"
+                    class="manage-btn"
+                >
+                    Manage →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ATTENDANCE -->
+
+        <div class="manage-card">
+
+            <div class="card-top">
+
+                <div class="manage-icon attendance-icon">
+                    📊
+                </div>
+
+                <div class="module-badge">
+                    PERFORMANCE
+                </div>
+
+            </div>
+
+
+            <h3>
+                Attendance
+            </h3>
+
+            <p>
+                Mark, review and manage
+                student attendance records.
+            </p>
+
+
+            <div class="card-footer">
+
+                <span class="admin-access">
+                    🔐 Admin Access
+                </span>
+
+                <a
+                    href="/admin/attendance"
+                    class="manage-btn"
+                >
+                    Manage →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ASSIGNMENTS -->
+
+        <div class="manage-card">
+
+            <div class="card-top">
+
+                <div class="manage-icon assignment-icon">
+                    📝
+                </div>
+
+                <div class="module-badge">
+                    TASKS
+                </div>
+
+            </div>
+
+
+            <h3>
+                Assignments
+            </h3>
+
+            <p>
+                Create assignments, set deadlines
+                and manage academic tasks.
+            </p>
+
+
+            <div class="card-footer">
+
+                <span class="admin-access">
+                    🔐 Admin Access
+                </span>
+
+                <a
+                    href="/admin/assignments"
+                    class="manage-btn"
+                >
+                    Manage →
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RESULTS -->
+
+        <div class="manage-card">
+
+            <div class="card-top">
+
+                <div class="manage-icon result-icon">
+                    🎓
+                </div>
+
+                <div class="module-badge">
+                    EXAMINATION
+                </div>
+
+            </div>
+
+
+            <h3>
+                Student Results
+            </h3>
+
+            <p>
+                Add and manage student
+                examination marks and performance.
+            </p>
+
+
+            <div class="card-footer">
+
+                <span class="admin-access">
+                    🔐 Admin Access
+                </span>
+
+                <a
+                    href="/admin/results"
+                    class="manage-btn"
+                >
+                    Manage →
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- SECURITY -->
+
+    <div class="security-box">
+
+        <div class="security-left">
+
+            <div class="security-icon">
+                🛡️
+            </div>
+
+            <div>
+
+                <h3>
+                    Secure Administrator Session
+                </h3>
+
+                <p>
+                    You are currently signed in with
+                    administrator access to Smart Campus management tools.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="admin-badge">
+            ✅ ADMIN ACTIVE
+        </div>
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        AI Smart Campus Assistant • Administrator Control Center
+    </div>
+
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Browser notification support check
+    if (!("Notification" in window)) {
+        console.log("Browser notifications are not supported.");
+        return;
+    }
+
+    // Ask notification permission
+    if (Notification.permission === "default") {
+        Notification.requestPermission().then(function (permission) {
+            if (permission === "granted") {
+                checkAdminLecture();
+            }
+        });
+    } else if (Notification.permission === "granted") {
+        checkAdminLecture();
+    }
+
+    // Check every 60 seconds
+    setInterval(checkAdminLecture, 60000);
+});
+
+
+async function checkAdminLecture() {
+
+    try {
+
+        const response =
+            await fetch("/admin/lecture-notification");
+
+        const data =
+            await response.json();
+
+        if (data.status !== "success") {
+            console.log("Unable to get lecture data.");
+            return;
+        }
+
+        const now = new Date();
+
+        for (const lecture of data.lectures) {
+
+            const timeParts =
+                lecture.time.split(" - ");
+
+            if (timeParts.length !== 2) {
+                continue;
+            }
+
+            const startTime =
+                convertToTodayTime(timeParts[0]);
+
+            const endTime =
+                convertToTodayTime(timeParts[1]);
+
+
+            // ==========================================
+            // UPCOMING LECTURE NOTIFICATION
+            // ==========================================
+
+            const minutesUntilStart =
+                Math.ceil(
+                    (startTime - now) / 60000
+                );
+
+            if (
+                minutesUntilStart >= 1 &&
+                minutesUntilStart <= 10
+            ) {
+
+                const upcomingKey =
+                    "upcoming-" +
+                    data.day + "-" +
+                    lecture.subject + "-" +
+                    lecture.time;
+
+                const upcomingShown =
+                    sessionStorage.getItem(
+                        upcomingKey
+                    );
+
+                if (
+                    !upcomingShown &&
+                    Notification.permission === "granted"
+                ) {
+
+                    const notification =
+                        new Notification(
+                            "Upcoming Lecture",
+                            {
+                                body:
+                                    lecture.subject +
+                                    " lecture " +
+                                    minutesUntilStart +
+                                    " minutes me start hoga.\n" +
+                                    "Time: " +
+                                    lecture.time +
+                                    "\nRoom: " +
+                                    lecture.room
+                            }
+                        );
+
+                    sessionStorage.setItem(
+                        upcomingKey,
+                        "shown"
+                    );
+
+                    notification.onclick =
+                        function () {
+
+                            window.focus();
+                            notification.close();
+
+                        };
+                }
+            }
+
+
+            // ==========================================
+            // CURRENT LECTURE NOTIFICATION
+            // ==========================================
+
+            if (
+                now >= startTime &&
+                now <= endTime
+            ) {
+
+                const currentKey =
+                    "current-" +
+                    data.day + "-" +
+                    lecture.subject + "-" +
+                    lecture.time;
+
+                const currentShown =
+                    sessionStorage.getItem(
+                        currentKey
+                    );
+
+                if (
+                    !currentShown &&
+                    Notification.permission === "granted"
+                ) {
+
+                    const notification =
+                        new Notification(
+                            "Current Lecture",
+                            {
+                                body:
+                                    "Abhi " +
+                                    lecture.subject +
+                                    " ka lecture chal raha hai.\n" +
+                                    "Time: " +
+                                    lecture.time +
+                                    "\nRoom: " +
+                                    lecture.room
+                            }
+                        );
+
+                    sessionStorage.setItem(
+                        currentKey,
+                        "shown"
+                    );
+
+                    notification.onclick =
+                        function () {
+
+                            window.focus();
+                            notification.close();
+
+                        };
+                }
+            }
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Lecture notification error:",
+            error
+        );
+    }
+}
+
+
+// ==========================================
+// TIME CONVERTER
+// ==========================================
+
+function convertToTodayTime(timeString) {
+
+    const parts =
+        timeString.trim().split(" ");
+
+    const time = parts[0];
+    const period = parts[1];
+
+    let [hours, minutes] =
+        time.split(":").map(Number);
+
+    if (
+        period === "PM" &&
+        hours !== 12
+    ) {
+        hours += 12;
+    }
+
+    if (
+        period === "AM" &&
+        hours === 12
+    ) {
+        hours = 0;
+    }
+
+    const date = new Date();
+
+    date.setHours(
+        hours,
+        minutes,
+        0,
+        0
+    );
+
+    return date;
+}
+</script>
+
+<!-- ==========================================
+     ADMIN ATTENDANCE REMINDER NOTIFICATION
+=========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Dashboard open hote hi attendance check
+    checkAdminAttendance();
+
+    // Har 5 minutes me dobara check
+    setInterval(checkAdminAttendance, 300000);
+
+});
+
+
+async function checkAdminAttendance() {
+
+    try {
+
+        const response =
+            await fetch("/admin/attendance-notification");
+
+        const data =
+            await response.json();
+
+
+        // API error check
+        if (data.status !== "success") {
+
+            console.log(
+                "Unable to check attendance."
+            );
+
+            return;
+        }
+
+
+        // Attendance already update ho chuki hai
+        if (data.attendance_pending === false) {
+
+            console.log(
+                "Today's attendance already updated."
+            );
+
+            return;
+        }
+
+
+        // Browser notification permission
+        if (
+            !("Notification" in window) ||
+            Notification.permission !== "granted"
+        ) {
+
+            return;
+        }
+
+
+        // Same day notification repeat hone se rokna
+        const notificationKey =
+            "admin-attendance-" + data.date;
+
+
+        const alreadyShown =
+            sessionStorage.getItem(
+                notificationKey
+            );
+
+
+        if (alreadyShown) {
+
+            return;
+        }
+
+
+        // ===============================
+        // SHOW NOTIFICATION
+        // ===============================
+
+        const notification =
+            new Notification(
+                "Attendance Reminder",
+                {
+                    body:
+                        "Today's attendance is pending.\n" +
+                        "Please update student attendance."
+                }
+            );
+
+
+        // Notification shown mark karo
+        sessionStorage.setItem(
+            notificationKey,
+            "shown"
+        );
+
+
+        // Notification click karne par
+        // Manage Attendance open hoga
+        notification.onclick = function () {
+
+            window.focus();
+
+            window.location.href =
+                "/admin/attendance";
+
+            notification.close();
+
+        };
+
+
+    } catch (error) {
+
+        console.error(
+            "Attendance notification error:",
+            error
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

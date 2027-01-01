@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Assignments | AI Smart Campus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #111827;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 240px;
+            height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 25px 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            margin: 0 0 35px;
+            font-size: 24px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 10px;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #374151;
+        }
+
+        .sidebar .active {
+            background: #4f46e5;
+        }
+
+        .logout {
+            background: #dc2626;
+            margin-top: 20px;
+        }
+
+        .logout:hover {
+            background: #b91c1c !important;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        .header-box {
+            background: linear-gradient(
+                135deg,
+                #4f46e5,
+                #7c3aed
+            );
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.15);
+        }
+
+        .header-box h1 {
+            margin: 0 0 8px;
+        }
+
+        .header-box p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px 24px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+            border-left: 6px solid #4f46e5;
+        }
+
+        .summary-card h3 {
+            margin: 0 0 8px;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .assignments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .assignment-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+            transition: 0.2s;
+            border-top: 4px solid #4f46e5;
+        }
+
+        .assignment-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .assignment-card h2 {
+            margin: 0 0 14px;
+            color: #111827;
+            font-size: 22px;
+        }
+
+        .subject {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .description {
+            color: #4b5563;
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .due-date {
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+            font-weight: bold;
+            color: #dc2626;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status-today {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-soon {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-normal {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty-box {
+            background: white;
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+            color: #6b7280;
+        }
+
+        .empty-box h2 {
+            color: #111827;
+            margin-top: 0;
+        }
+
+        @media(max-width: 900px) {
+            .assignments-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .header-box {
+                padding: 22px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>🎓 Smart Campus</h2>
+
+    <a href="/dashboard">
+        🏠 Dashboard
+    </a>
+
+    <a href="/timetable">
+        📅 Timetable
+    </a>
+
+    <a href="/notices">
+        📢 Notices
+    </a>
+
+    <a href="/courses">
+        📚 Courses
+    </a>
+
+    <a href="/attendance">
+        📊 My Attendance
+    </a>
+
+    <a href="/assignments" class="active">
+        📝 My Assignments
+    </a>
+
+    <a href="/results">
+        🎓 My Results
+    </a>
+
+    <a href="/chatbot">
+        🤖 AI Chatbot
+    </a>
+
+    <a href="/profile">
+        👤 Profile
+    </a>
+
+    <a href="/logout" class="logout">
+        🚪 Logout
+    </a>
+
+</div>
+
+
+<div class="main">
+
+    <div class="header-box">
+
+        <h1>📝 My Assignments</h1>
+
+        <p>
+            View your assignments, subjects and submission deadlines.
+        </p>
+
+    </div>
+
+
+    {% if assignments %}
+
+    <div class="summary-card">
+
+        <h3>📚 Assignment Overview</h3>
+
+        <p>
+            You currently have
+            <strong>{{ assignments|length }}</strong>
+            assignment(s) available.
+        </p>
+
+    </div>
+
+
+    <div class="assignments-grid">
+
+        {% for assignment in assignments %}
+
+        <div class="assignment-card">
+
+            <h2>
+                {{ assignment[0] }}
+            </h2>
+
+            <div class="subject">
+                📚 {{ assignment[1] }}
+            </div>
+
+            <div class="description">
+                {{ assignment[2] }}
+            </div>
+
+            <div class="due-date">
+                📅 Due Date: {{ assignment[3] }}
+            </div>
+
+            <div
+                class="status-badge status-normal assignment-status"
+                data-due-date="{{ assignment[3] }}">
+                ⏳ Checking deadline...
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty-box">
+
+        <h2>📝 No Assignments</h2>
+
+        <p>
+            No assignments are available right now.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+    const assignmentStatuses =
+        document.querySelectorAll(".assignment-status");
+
+    assignmentStatuses.forEach(function(statusElement) {
+
+        const dueDateText =
+            statusElement.getAttribute("data-due-date");
+
+        const dueDate =
+            new Date(dueDateText + "T00:00:00");
+
+        const today =
+            new Date();
+
+        today.setHours(0, 0, 0, 0);
+
+        const difference =
+            dueDate.getTime() - today.getTime();
+
+        const daysLeft =
+            Math.ceil(
+                difference / (1000 * 60 * 60 * 24)
+            );
+
+        statusElement.classList.remove(
+            "status-normal",
+            "status-soon",
+            "status-today"
+        );
+
+        if (daysLeft < 0) {
+
+            statusElement.textContent =
+                "❌ Deadline Passed";
+
+            statusElement.classList.add(
+                "status-today"
+            );
+
+        } else if (daysLeft === 0) {
+
+            statusElement.textContent =
+                "🚨 Due Today";
+
+            statusElement.classList.add(
+                "status-today"
+            );
+
+        } else if (daysLeft === 1) {
+
+            statusElement.textContent =
+                "⚠️ 1 Day Left";
+
+            statusElement.classList.add(
+                "status-soon"
+            );
+
+        } else if (daysLeft <= 3) {
+
+            statusElement.textContent =
+                "⚠️ " + daysLeft + " Days Left";
+
+            statusElement.classList.add(
+                "status-soon"
+            );
+
+        } else {
+
+            statusElement.textContent =
+                "⏳ " + daysLeft + " Days Left";
+
+            statusElement.classList.add(
+                "status-normal"
+            );
+        }
+    });
+</script>
+
+</body>
+
+</html>
